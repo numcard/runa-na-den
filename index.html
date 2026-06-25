@@ -311,8 +311,7 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
 </script>
 <script>
 /**
- * «Руна дня» — виджет для Tilda.
- * Перед подключением задайте window.runaNaDenAjax (см. tilda-runa-dnya-block.html).
+ * «Руна дня» — виджет без jQuery (ванilla JS).
  */
 ;(function bootstrapRunaTilda() {
     window.runaNaDenAjax = window.runaNaDenAjax || {
@@ -331,11 +330,10 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
         }
     }
 
-    /** Трактовки «руна дня» (1–24, старший футарк). Автономный режим без API. */
     var RUNA_DAY_TEXTS = {
         1: '<strong>Феху</strong> — день благоприятен для начинаний и материальных шагов. То, во что вкладываешь силы, может принести отдачу. Не разбрасывайся: выбери одно важное дело и двигай его вперёд.',
         2: '<strong>Уруз</strong> — день силы и выносливости. Опирайся на здоровье, привычки и внутренний стержень. Смелость уместна, но без лишней агрессии: мягкая настойчивость сработает лучше напора.',
-        3: '<strong>Турисаз</strong> — возможны острые разговоры или внешнее давление. Не вступай в конфликт первым: поставь границы спокойно и твёрдо. Защита важнее победы любой ценой.',
+        3: '<strong>Турс</strong> — возможны острые разговоры или внешнее давление. Не вступай в конфликт первым: поставь границы спокойно и твёрдо. Защита важнее победы любой ценой.',
         4: '<strong>Ансуз</strong> — день знаков, слов и идей. Прислушайся к совету и к тому, что повторяется вокруг. Удачный момент для переговоров, обучения и честного разговора.',
         5: '<strong>Райдо</strong> — день движения и перемен. Дорога, поездка или смена планов могут пойти на пользу. Держи курс, но будь готов скорректировать маршрут по обстоятельствам.',
         6: '<strong>Кеназ</strong> — просветление через факты. То, что было скрыто, может проясниться. Творческая искра сильна: записывай мысли, доводи начатое до видимого результата.',
@@ -367,515 +365,433 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
         return RUNA_DAY_TEXTS[n] || 'Руна дня молчит — прислушайся к тишине и к своему первому импульсу.';
     }
 
-    function startRunaApp() {
-        jQuery(function ($) {
-            var $root = $('.runy-tilda-root');
-            if (!$root.length) {
-                return;
-            }
-            var rootEl = $root[0];
-
-    var canStart = true; // debounce защита от двойных кликов
-    var selectedCardNumber = null; // Номер выбранной карты
-    var userQuestion = ''; // Вопрос пользователя
-    var webhookResponse = null; // Ответ от webhook
-    var isLoadingAnswer = false; // Флаг загрузки ответа
-
-    // Защита от ботов
-    var mouseActivityDetected = false;
-    var mouseMovements = 0;
-    var firstInteractionTime = null;
-
-    // Инициализация защиты от ботов
-    function initBotProtection() {
-        // Отслеживание движения мыши
-        $(document).on('mousemove', function() {
-            mouseActivityDetected = true;
-            mouseMovements++;
-            if (!firstInteractionTime) {
-                firstInteractionTime = Date.now();
-            }
-        });
-
-        // Отслеживание касаний для мобильных
-        $(document).on('touchstart', function() {
-            mouseActivityDetected = true;
-            if (!firstInteractionTime) {
-                firstInteractionTime = Date.now();
-            }
-        });
-
-        // Отслеживание клика
-        $(document).on('click', function() {
-            if (!firstInteractionTime) {
-                firstInteractionTime = Date.now();
-            }
-        });
-    }
-
-    // Проверка, является ли устройство мобильным
-    function isMobileDevice() {
-        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-               window.matchMedia("(max-width: 768px)").matches ||
-               'ontouchstart' in window;
-    }
-
-    // Функция валидации вопроса
-    function validateQuestion(question) {
-        if (question.length > 500) {
-            return false;
+    function fadeOut(el, ms, cb) {
+        if (!el) {
+            if (cb) cb();
+            return;
         }
-
-        // Базовая проверка на недопустимые символы
-        var forbidden = /<script>|<\/script>|javascript:|onclick|onerror/gi;
-        if (forbidden.test(question)) {
-            return false;
-        }
-
-        return true;
-    }
-
-    // Функция перемешивания массива (алгоритм Фишера-Йетса)
-    function shuffleArray(array) {
-        const shuffled = [...array];
-        for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-        }
-        return shuffled;
-    }
-
-    // Функция создания веера карт
-    function createCardFan() {
-        let fan = rootEl.querySelector('#runy-fan');
-
-        // Клонируем элемент для удаления всех старых обработчиков
-        const newFan = fan.cloneNode(false);
-        fan.parentNode.replaceChild(newFan, fan);
-        fan = newFan; // Используем новый элемент дальше
-
-        const totalCards = 24;
-        const screenWidth = window.innerWidth;
-
-        // Адаптивный радиус в зависимости от ширины экрана
-        let radius, totalAngle, slideDistance, flyDistance;
-        if (screenWidth <= 320) {
-            radius = 75;
-            totalAngle = 90;
-            slideDistance = 150;
-            flyDistance = 400;
-        } else if (screenWidth <= 390) {
-            radius = 95;
-            totalAngle = 90;
-            slideDistance = 170;
-            flyDistance = 450;
-        } else if (screenWidth <= 480) {
-            radius = 115;
-            totalAngle = 90;
-            slideDistance = 200;
-            flyDistance = 500;
-        } else if (screenWidth <= 768) {
-            radius = 155;
-            totalAngle = 90;
-            slideDistance = 230;
-            flyDistance = 550;
-        } else {
-            radius = 250;
-            totalAngle = 90;
-            slideDistance = 300;
-            flyDistance = 600;
-        }
-
-        const pluginUrl = runaTildaImagesUrl();
-
-        // Создаем массив номеров карт и перемешиваем его
-        const cardNumbers = Array.from({length: totalCards}, (_, i) => i + 1);
-        const shuffledCards = shuffleArray(cardNumbers);
-
-        // Функция расчета позиции карты по дуге
-        const calculateArcPosition = (index) => {
-            const startAngle = -(totalAngle / 2);
-            const angle = startAngle + (totalAngle / (totalCards - 1)) * index;
-            const angleRad = angle * Math.PI / 180;
-            const x = Math.sin(angleRad) * radius;
-            const y = -Math.cos(angleRad) * radius + radius;
-            return { x, y, angle };
-        };
-
-        let canSelectCard = false;
-        let touchHandled = false;
-
-        // Функция выбора карты (вынесена из цикла для event delegation)
-        const selectCard = (cardElement) => {
-            if (!canSelectCard) return;
-
-            // Генерируем случайный номер карты от 1 до 36 (псевдо-выбор)
-            selectedCardNumber = Math.floor(Math.random() * 24) + 1;
-            canSelectCard = false;
-
-            // СРАЗУ отправляем запрос на webhook с выбранной картой
-            isLoadingAnswer = true;
-            sendQuestionToWebhook(userQuestion, selectedCardNumber);
-
-            const allCards = rootEl.querySelectorAll('.runy-card');
-
-            // Выбранная карта улетает вверх с переворотом
-            cardElement.style.zIndex = '1000';
-            cardElement.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
-            cardElement.querySelector('.runy-card-inner').style.transition = 'transform 0.2s ease-out';
-            cardElement.querySelector('.runy-card-inner').style.transform = 'rotateY(80deg)';
-            cardElement.style.transform = 'translate(0, -' + flyDistance + 'px) rotateZ(' + (Math.random() * 60 - 30) + 'deg) scale(1.2)';
-            cardElement.style.opacity = '0';
-
-            // Остальные карты падают вниз
-            allCards.forEach((c, idx) => {
-                if (c !== cardElement) {
-                    setTimeout(() => {
-                        c.style.transition = 'transform 0.6s ease-in, opacity 0.6s ease-in';
-                        c.style.transform = 'translate(' + (Math.random() * 200 - 100) + 'px, ' + (slideDistance + 200) + 'px) rotate(' + (Math.random() * 60 - 30) + 'deg)';
-                        c.style.opacity = '0';
-                    }, idx * 15);
-                }
-            });
-
-            // После складывания веера показываем выпавшую карту
-            setTimeout(() => {
-                $root.find('.runy-wrapper').fadeOut(500);
-                // Показываем карту через 900ms от клика
-                setTimeout(() => {
-                    showAnswerWithCard(webhookResponse, selectedCardNumber);
-                }, 300);
-            }, 600);
-        };
-
-        for (let i = 0; i < totalCards; i++) {
-            const cardNumber = shuffledCards[i];
-            const { x, y, angle } = calculateArcPosition(i);
-
-            const card = document.createElement('div');
-            card.className = 'runy-card';
-            card.setAttribute('tabindex', '0');
-            card.setAttribute('role', 'button');
-            card.setAttribute('aria-label', 'Карта ' + cardNumber);
-            card.setAttribute('data-card-number', cardNumber); // Сохраняем номер карты
-            // Начальная позиция - все карты в центре снизу
-            card.style.transform = 'translate(0, ' + slideDistance + 'px) rotate(0deg)';
-            card.style.opacity = '0';
-
-            const cardInner = document.createElement('div');
-            cardInner.className = 'runy-card-inner';
-
-            const backFace = document.createElement('div');
-            backFace.className = 'runy-face runy-back';
-            backFace.style.backgroundImage = 'url(' + pluginUrl + 'back.png)';
-            backFace.style.backgroundColor = '#4a5568'; // Fallback цвет если картинка не загрузится
-
-            const frontFace = document.createElement('div');
-            frontFace.className = 'runy-face runy-front';
-            frontFace.style.backgroundImage = 'url(' + pluginUrl + cardNumber + '.png)';
-            frontFace.style.backgroundColor = '#764ba2'; // Fallback цвет если картинка не загрузится
-
-            cardInner.appendChild(backFace);
-            cardInner.appendChild(frontFace);
-            card.appendChild(cardInner);
-            fan.appendChild(card);
-
-            // Анимация выезда снизу и раскладывания по дуге
-            setTimeout(() => {
-                card.style.opacity = '1';
-                card.style.transform = 'translate(' + x + 'px, ' + y + 'px) rotate(' + angle + 'deg)';
-            }, 300 + i * 20);
-        }
-
-        // Event delegation - один обработчик на родителе вместо 108 на картах
-        fan.addEventListener('click', function(e) {
-            const card = e.target.closest('.runy-card');
-            if (!card || !canSelectCard || touchHandled) return;
-            selectCard(card);
-        });
-
-        fan.addEventListener('touchstart', function(e) {
-            const card = e.target.closest('.runy-card');
-            if (!card || !canSelectCard || touchHandled) return;
-
-            e.preventDefault();
-            e.stopPropagation();
-            touchHandled = true;
-
-            setTimeout(() => {
-                selectCard(card);
-                touchHandled = false;
-            }, 100);
-        }, { passive: false });
-
-        fan.addEventListener('keydown', function(e) {
-            const card = e.target.closest('.runy-card');
-            if (!card || !canSelectCard) return;
-
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                selectCard(card);
-            }
-        });
-
-        // Разрешаем выбор карты после полного раскрытия веера
-        setTimeout(() => {
-            canSelectCard = true;
-        }, 300 + totalCards * 20 + 600);
-    }
-
-    // Старая функция waitForAnswer удалена - используется новая логика в showAnswerWithCard
-
-    // Функция ожидания ответа от webhook через Promise + setTimeout/setInterval
-    function waitForWebhookResponse(timeout) {
-        return new Promise((resolve, reject) => {
-            let timeoutId;
-            let checkIntervalId;
-
-            // Проверяем сразу
-            if (webhookResponse !== null) {
-                resolve(webhookResponse);
-                return;
-            }
-
-            // Устанавливаем таймаут на максимальное время ожидания
-            timeoutId = setTimeout(() => {
-                clearInterval(checkIntervalId);
-                reject(new Error('Timeout'));
-            }, timeout);
-
-            // Проверяем переменную каждые 100ms (10 раз в секунду вместо 60)
-            checkIntervalId = setInterval(() => {
-                if (webhookResponse !== null) {
-                    clearTimeout(timeoutId);
-                    clearInterval(checkIntervalId);
-                    resolve(webhookResponse);
-                }
-            }, 100);
-        });
-    }
-
-    function sendQuestionToWebhook(question, cardNumber) {
-        isLoadingAnswer = true;
-        var answer = getRunaDayText(cardNumber);
+        el.style.transition = 'opacity ' + ms + 'ms ease';
+        el.style.opacity = '0';
         setTimeout(function () {
-            webhookResponse = answer;
-            isLoadingAnswer = false;
-        }, 150);
+            el.style.display = 'none';
+            el.style.transition = '';
+            if (cb) cb();
+        }, ms);
     }
 
-    function showAnswerWithCard(text, cardNumber) {
-        const pluginUrl = runaTildaImagesUrl();
+    function fadeIn(el, ms, display, cb) {
+        if (!el) {
+            if (cb) cb();
+            return;
+        }
+        el.style.display = display || 'block';
+        el.style.opacity = '0';
+        requestAnimationFrame(function () {
+            el.style.transition = 'opacity ' + ms + 'ms ease';
+            el.style.opacity = '1';
+        });
+        setTimeout(function () {
+            el.style.transition = '';
+            if (cb) cb();
+        }, ms);
+    }
 
-        // Показываем блок с картой
-        $root.find('.runy-revealed-wrapper').css('display', 'flex');
+    function startRunaApp() {
+        var rootEl = document.querySelector('.runy-tilda-root');
+        if (!rootEl) {
+            return;
+        }
 
-        // Устанавливаем изображение выбранной карты
-        const revealedCard = rootEl.querySelector('#runy-revealed-card');
-        revealedCard.style.backgroundImage = 'url(' + pluginUrl + cardNumber + '.png)';
-        revealedCard.style.backgroundColor = '#764ba2'; // Fallback цвет если картинка не загрузится
+        function q(sel) {
+            return rootEl.querySelector(sel);
+        }
 
-        // Сбрасываем трансформацию для начала анимации
-        revealedCard.style.transform = 'translateY(-600px) scale(0.5) rotate(15deg)';
-        revealedCard.style.opacity = '0';
+        var canStart = true;
+        var selectedCardNumber = null;
+        var userQuestion = '';
+        var webhookResponse = null;
+        var isLoadingAnswer = false;
+        var firstInteractionTime = null;
 
-        // Запускаем анимацию падения с отскоком
-        setTimeout(() => {
-            $root.find('#runy-revealed-card').addClass('show');
-        }, 100);
+        var loadingEl = q('.runy-loading');
+        var loadingHome = loadingEl ? loadingEl.parentNode : null;
 
-        // Ждем 2000ms перед показом текста/прелоадера
-        setTimeout(() => {
-            // Проверяем, получен ли уже ответ
-            if (text && text !== null) {
-                // Ответ уже был получен - показываем текст сразу (HTML санитизирован в PHP)
-                $root.find('#runy-reveal-text').html(text).addClass('show');
-                $root.find('#runy-ask-again').fadeIn(500);
-            } else if (webhookResponse !== null) {
-                // Ответ пришел за время ожидания - показываем текст без прелоадера (HTML санитизирован в PHP)
-                $root.find('#runy-reveal-text').html(webhookResponse).addClass('show');
-                $root.find('#runy-ask-again').fadeIn(500);
-            } else {
-                // Ответа нет - показываем прелоадер в revealed-wrapper
-                $root.find('.runy-revealed-wrapper').append($root.find('.runy-loading'));
-                $root.find('.runy-loading').removeClass('runy-invisible').css('display', 'flex').show();
-
-                // Ждем ответ максимум 10 секунд через Promise
-                waitForWebhookResponse(10000)
-                    .then(function(answer) {
-                        // Ответ получен - скрываем прелоадер
-                        $root.find('.runy-loading').fadeOut(300, function() {
-                            $root.find('.runy-loading').addClass('runy-invisible');
-                        });
-
-                        // Показываем текст (HTML санитизирован в PHP)
-                        setTimeout(() => {
-                            $root.find('#runy-reveal-text').html(answer).addClass('show');
-                            $root.find('#runy-ask-again').fadeIn(500);
-                        }, 400);
-                    })
-                    .catch(function(error) {
-                        // Таймаут - показываем сообщение об ошибке
-                        $root.find('.runy-loading').fadeOut(300, function() {
-                            $root.find('.runy-loading').addClass('runy-invisible');
-                        });
-
-                        setTimeout(() => {
-                            $root.find('#runy-reveal-text').html('Гадалка временно недоступна. Попробуй позже.').addClass('show');
-                            $root.find('#runy-ask-again').fadeIn(500);
-                        }, 400);
-                    });
+        function restoreLoadingHome() {
+            if (loadingEl && loadingHome && loadingEl.parentNode !== loadingHome) {
+                loadingHome.appendChild(loadingEl);
             }
-        }, 2000);
-    }
+        }
 
-    function showAnswer(text) {
-        // Плавно скрываем прелоадер
-        $root.find('.runy-loading').fadeOut(500, function() {
-            $root.find('.runy-loading').addClass('runy-invisible');
+        function initBotProtection() {
+            function touch() {
+                if (!firstInteractionTime) {
+                    firstInteractionTime = Date.now();
+                }
+            }
+            document.addEventListener('mousemove', touch, { passive: true });
+            document.addEventListener('touchstart', touch, { passive: true });
+            document.addEventListener('click', touch);
+        }
 
-            // Показываем ответ с плавным появлением
-            $root.find('#runy-answer-block').html(text).css('opacity', 0).show();
-            $root.find('#runy-answer-block').animate({opacity: 1}, 1000, function() {
-                // Показываем кнопку "Спросить еще раз"
-                setTimeout(function() {
-                    $root.find('#runy-ask-again').fadeIn(500);
-                }, 500);
+        function isMobileDevice() {
+            return (
+                /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                window.matchMedia('(max-width: 768px)').matches ||
+                'ontouchstart' in window
+            );
+        }
+
+        function shuffleArray(array) {
+            var shuffled = array.slice();
+            for (var i = shuffled.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = shuffled[i];
+                shuffled[i] = shuffled[j];
+                shuffled[j] = t;
+            }
+            return shuffled;
+        }
+
+        function sendQuestionToWebhook(question, cardNumber) {
+            isLoadingAnswer = true;
+            var answer = getRunaDayText(cardNumber);
+            setTimeout(function () {
+                webhookResponse = answer;
+                isLoadingAnswer = false;
+            }, 150);
+        }
+
+        function waitForWebhookResponse(timeout) {
+            return new Promise(function (resolve, reject) {
+                if (webhookResponse !== null) {
+                    resolve(webhookResponse);
+                    return;
+                }
+                var timeoutId = setTimeout(function () {
+                    clearInterval(checkIntervalId);
+                    reject(new Error('Timeout'));
+                }, timeout);
+                var checkIntervalId = setInterval(function () {
+                    if (webhookResponse !== null) {
+                        clearTimeout(timeoutId);
+                        clearInterval(checkIntervalId);
+                        resolve(webhookResponse);
+                    }
+                }, 100);
             });
-        });
-    }
+        }
 
-    function showError(message) {
-        $root.find('.runy-question').addClass('shake');
-        $root.find('#runy-question__repeat').text(message).addClass('runy-question__repeat-red').show();
+        function createCardFan() {
+            var fan = rootEl.querySelector('#runy-fan');
+            var newFan = fan.cloneNode(false);
+            fan.parentNode.replaceChild(newFan, fan);
+            fan = newFan;
 
-        // Разблокируем поле ввода при ошибке
-        $root.find('#runy-question__input').prop('disabled', false);
+            var totalCards = 24;
+            var screenWidth = window.innerWidth;
+            var radius, totalAngle, slideDistance, flyDistance;
 
-        setTimeout(function() {
-            $root.find('.runy-question').removeClass('shake');
-            $root.find('#runy-question__repeat').fadeOut(3000, function() {
-                $root.find('#runy-question__repeat').removeClass('runy-question__repeat-red');
-                canStart = true; // Разрешаем повторную попытку
+            if (screenWidth <= 320) {
+                radius = 75;
+                totalAngle = 90;
+                slideDistance = 150;
+                flyDistance = 400;
+            } else if (screenWidth <= 390) {
+                radius = 95;
+                totalAngle = 90;
+                slideDistance = 170;
+                flyDistance = 450;
+            } else if (screenWidth <= 480) {
+                radius = 115;
+                totalAngle = 90;
+                slideDistance = 200;
+                flyDistance = 500;
+            } else if (screenWidth <= 768) {
+                radius = 155;
+                totalAngle = 90;
+                slideDistance = 230;
+                flyDistance = 550;
+            } else {
+                radius = 250;
+                totalAngle = 90;
+                slideDistance = 300;
+                flyDistance = 600;
+            }
+
+            var pluginUrl = runaTildaImagesUrl();
+            var cardNumbers = [];
+            for (var c = 1; c <= totalCards; c++) {
+                cardNumbers.push(c);
+            }
+            var shuffledCards = shuffleArray(cardNumbers);
+
+            function calculateArcPosition(index) {
+                var startAngle = -(totalAngle / 2);
+                var angle = startAngle + (totalAngle / (totalCards - 1)) * index;
+                var angleRad = (angle * Math.PI) / 180;
+                return {
+                    x: Math.sin(angleRad) * radius,
+                    y: -Math.cos(angleRad) * radius + radius,
+                    angle: angle
+                };
+            }
+
+            var canSelectCard = false;
+            var touchHandled = false;
+
+            function selectCard(cardElement) {
+                if (!canSelectCard) return;
+
+                selectedCardNumber = Math.floor(Math.random() * 24) + 1;
+                canSelectCard = false;
+                isLoadingAnswer = true;
+                sendQuestionToWebhook(userQuestion, selectedCardNumber);
+
+                var allCards = rootEl.querySelectorAll('.runy-card');
+                cardElement.style.zIndex = '1000';
+                cardElement.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
+                cardElement.querySelector('.runy-card-inner').style.transition = 'transform 0.2s ease-out';
+                cardElement.querySelector('.runy-card-inner').style.transform = 'rotateY(80deg)';
+                cardElement.style.transform =
+                    'translate(0, -' + flyDistance + 'px) rotateZ(' + (Math.random() * 60 - 30) + 'deg) scale(1.2)';
+                cardElement.style.opacity = '0';
+
+                allCards.forEach(function (c, idx) {
+                    if (c !== cardElement) {
+                        setTimeout(function () {
+                            c.style.transition = 'transform 0.6s ease-in, opacity 0.6s ease-in';
+                            c.style.transform =
+                                'translate(' +
+                                (Math.random() * 200 - 100) +
+                                'px, ' +
+                                (slideDistance + 200) +
+                                'px) rotate(' +
+                                (Math.random() * 60 - 30) +
+                                'deg)';
+                            c.style.opacity = '0';
+                        }, idx * 15);
+                    }
+                });
+
+                setTimeout(function () {
+                    fadeOut(q('.runy-wrapper'), 500);
+                    setTimeout(function () {
+                        showAnswerWithCard(webhookResponse, selectedCardNumber);
+                    }, 300);
+                }, 600);
+            }
+
+            for (var i = 0; i < totalCards; i++) {
+                var cardNumber = shuffledCards[i];
+                var pos = calculateArcPosition(i);
+
+                var card = document.createElement('div');
+                card.className = 'runy-card';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', 'Карта ' + cardNumber);
+                card.setAttribute('data-card-number', cardNumber);
+                card.style.transform = 'translate(0, ' + slideDistance + 'px) rotate(0deg)';
+                card.style.opacity = '0';
+
+                var cardInner = document.createElement('div');
+                cardInner.className = 'runy-card-inner';
+
+                var backFace = document.createElement('div');
+                backFace.className = 'runy-face runy-back';
+                backFace.style.backgroundImage = 'url(' + pluginUrl + 'back.png)';
+                backFace.style.backgroundColor = '#4a5568';
+
+                var frontFace = document.createElement('div');
+                frontFace.className = 'runy-face runy-front';
+                frontFace.style.backgroundImage = 'url(' + pluginUrl + cardNumber + '.png)';
+                frontFace.style.backgroundColor = '#764ba2';
+
+                cardInner.appendChild(backFace);
+                cardInner.appendChild(frontFace);
+                card.appendChild(cardInner);
+                fan.appendChild(card);
+
+                (function (cardRef, x, y, angle, delay) {
+                    setTimeout(function () {
+                        cardRef.style.opacity = '1';
+                        cardRef.style.transform = 'translate(' + x + 'px, ' + y + 'px) rotate(' + angle + 'deg)';
+                    }, delay);
+                })(card, pos.x, pos.y, pos.angle, 300 + i * 20);
+            }
+
+            fan.addEventListener('click', function (e) {
+                var card = e.target.closest('.runy-card');
+                if (!card || !canSelectCard || touchHandled) return;
+                selectCard(card);
             });
-        }, 600);
-    }
 
+            fan.addEventListener(
+                'touchstart',
+                function (e) {
+                    var card = e.target.closest('.runy-card');
+                    if (!card || !canSelectCard || touchHandled) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    touchHandled = true;
+                    setTimeout(function () {
+                        selectCard(card);
+                        touchHandled = false;
+                    }, 100);
+                },
+                { passive: false }
+            );
 
-    function startQuestion() {
-        // Debounce защита
-        if (!canStart) return;
+            fan.addEventListener('keydown', function (e) {
+                var card = e.target.closest('.runy-card');
+                if (!card || !canSelectCard) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectCard(card);
+                }
+            });
 
-        // Блокируем повторные клики
-        canStart = false;
+            setTimeout(function () {
+                canSelectCard = true;
+            }, 300 + totalCards * 20 + 600);
+        }
 
-        // Плавно скрываем кнопку и показываем веер карт
-        $root.find('#runy-getanswer').fadeOut(300, function() {
-            // После исчезновения показываем веер карт
-            $root.find('.runy-wrapper').css({
-                'display': 'flex',
-                'opacity': '1'
-            }).addClass('show');
-            createCardFan();
+        function showAnswerWithCard(text, cardNumber) {
+            var pluginUrl = runaTildaImagesUrl();
+            var revealedWrapper = q('.runy-revealed-wrapper');
+            revealedWrapper.style.display = 'flex';
+
+            var revealedCard = rootEl.querySelector('#runy-revealed-card');
+            revealedCard.style.backgroundImage = 'url(' + pluginUrl + cardNumber + '.png)';
+            revealedCard.style.backgroundColor = '#764ba2';
+            revealedCard.style.transform = 'translateY(-600px) scale(0.5) rotate(15deg)';
+            revealedCard.style.opacity = '0';
+
+            setTimeout(function () {
+                revealedCard.classList.add('show');
+            }, 100);
+
+            setTimeout(function () {
+                var revealText = q('#runy-reveal-text');
+                var askAgain = q('#runy-ask-again');
+
+                function showResult(html) {
+                    revealText.innerHTML = html;
+                    revealText.classList.add('show');
+                    fadeIn(askAgain, 500, 'flex');
+                }
+
+                if (text && text !== null) {
+                    showResult(text);
+                } else if (webhookResponse !== null) {
+                    showResult(webhookResponse);
+                } else if (loadingEl) {
+                    revealedWrapper.appendChild(loadingEl);
+                    loadingEl.classList.remove('runy-invisible');
+                    loadingEl.style.display = 'flex';
+
+                    waitForWebhookResponse(10000)
+                        .then(function (answer) {
+                            fadeOut(loadingEl, 300, function () {
+                                loadingEl.classList.add('runy-invisible');
+                                restoreLoadingHome();
+                            });
+                            setTimeout(function () {
+                                showResult(answer);
+                            }, 400);
+                        })
+                        .catch(function () {
+                            fadeOut(loadingEl, 300, function () {
+                                loadingEl.classList.add('runy-invisible');
+                                restoreLoadingHome();
+                            });
+                            setTimeout(function () {
+                                showResult('Гадалка временно недоступна. Попробуй позже.');
+                            }, 400);
+                        });
+                }
+            }, 2000);
+        }
+
+        function startQuestion() {
+            if (!canStart) return;
+            canStart = false;
+            fadeOut(q('#runy-getanswer'), 300, function () {
+                var wrapper = q('.runy-wrapper');
+                wrapper.style.display = 'flex';
+                wrapper.style.opacity = '1';
+                wrapper.classList.add('show');
+                createCardFan();
+            });
+        }
+
+        function hideAndReload(askAgainBtn) {
+            fadeOut(askAgainBtn, 300);
+            fadeOut(q('#runy-reveal-text'), 300);
+            fadeOut(q('#runy-revealed-card'), 300, function () {
+                var revealText = q('#runy-reveal-text');
+                var revealedCard = q('#runy-revealed-card');
+                revealText.classList.remove('show');
+                revealedCard.classList.remove('show');
+                q('.runy-revealed-wrapper').style.display = 'none';
+                q('#runy-answer-block').style.display = 'none';
+
+                revealedCard.style.transform = '';
+                revealedCard.style.opacity = '';
+                revealedCard.style.transition = '';
+                revealedCard.style.backgroundImage = '';
+                revealedCard.style.display = '';
+                revealText.style.display = '';
+                revealText.style.opacity = '';
+                revealText.innerHTML = '';
+
+                var wrapper = q('.runy-wrapper');
+                wrapper.classList.remove('show');
+                wrapper.style.display = 'none';
+                wrapper.style.opacity = '0';
+                q('.runy-choose-card-text').classList.remove('show', 'hide');
+                q('#runy-fan').innerHTML = '';
+
+                restoreLoadingHome();
+                selectedCardNumber = null;
+                userQuestion = '';
+                webhookResponse = null;
+                isLoadingAnswer = false;
+
+                fadeIn(q('#runy-getanswer'), 300, 'flex');
+                canStart = true;
+            });
+        }
+
+        function reloadQuestion(askAgainBtn) {
+            if (isMobileDevice()) {
+                var revealedCard = rootEl.querySelector('#runy-revealed-card');
+                var cardRect = revealedCard.getBoundingClientRect();
+                var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                var cardCenter = cardRect.top + scrollTop - window.innerHeight / 2 + cardRect.height / 2;
+                window.scrollTo({ top: cardCenter, behavior: 'smooth' });
+                setTimeout(function () {
+                    hideAndReload(askAgainBtn);
+                }, 400);
+            } else {
+                hideAndReload(askAgainBtn);
+            }
+        }
+
+        q('#runy-getanswer').addEventListener('click', startQuestion);
+        q('#runy-ask-again').addEventListener('click', function () {
+            reloadQuestion(this);
         });
-    }
 
-    function checkUserLimit() {
-        // Только локальные трактовки - показываем кнопку "Начать гадание"
-        $root.find('#runy-getanswer').show();
+        initBotProtection();
+        q('#runy-getanswer').style.display = 'flex';
         canStart = true;
     }
 
-    // Обработчик кнопки "Получить ответ"
-    $root.find('#runy-getanswer').on('click', function() {
-        startQuestion();
-    });
-
-
-    // Обработчик кнопки "Спросить еще раз"
-    $root.find('#runy-ask-again').on('click', function () {
-        var $askAgainBtn = $(this);
-        reloadQuestion($askAgainBtn);
-    });
-
-    function reloadQuestion($askAgainBtn) {
-        // На мобильных сначала прокручиваем к карте
-        if (isMobileDevice()) {
-            const revealedCard = rootEl.querySelector('#runy-revealed-card');
-            const cardRect = revealedCard.getBoundingClientRect();
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            const cardCenter = cardRect.top + scrollTop - (window.innerHeight / 2) + (cardRect.height / 2);
-
-            $('html, body').animate({
-                scrollTop: cardCenter
-            }, 400, function() {
-                // После прокрутки начинаем скрывать элементы
-                hideAndReload($askAgainBtn);
-            });
-        } else {
-            // На десктопе сразу скрываем
-            hideAndReload($askAgainBtn);
-        }
-    }
-
-    function hideAndReload($askAgainBtn) {
-        // Скрываем все элементы одновременно
-        $askAgainBtn.fadeOut(300);
-        $root.find('#runy-reveal-text').fadeOut(300);
-        $root.find('#runy-revealed-card').fadeOut(300, function() {
-            $root.find('#runy-reveal-text').removeClass('show');
-            $root.find('#runy-revealed-card').removeClass('show');
-            $root.find('.runy-revealed-wrapper').hide();
-            $root.find('#runy-answer-block').hide();
-
-            // Сбрасываем стили выбранной карты и текста
-            const revealedCard = rootEl.querySelector('#runy-revealed-card');
-            revealedCard.style.transform = '';
-            revealedCard.style.opacity = '';
-            revealedCard.style.transition = '';
-            revealedCard.style.backgroundImage = '';
-            revealedCard.style.display = '';
-
-            const revealText = rootEl.querySelector('#runy-reveal-text');
-            revealText.style.display = '';
-            revealText.style.opacity = '';
-
-            // Сбрасываем веер карт полностью
-            $root.find('.runy-wrapper').removeClass('show').css({
-                'display': 'none',
-                'opacity': '0'
-            });
-            $root.find('.runy-choose-card-text').removeClass('show hide');
-            $root.find('#runy-fan').html('');
-
-            // Сбрасываем состояния
-            selectedCardNumber = null;
-            userQuestion = '';
-            webhookResponse = null;
-            isLoadingAnswer = false;
-
-            // Только локальные трактовки - показываем только кнопку
-            $root.find('#runy-getanswer').fadeIn(300);
-            canStart = true;
-        });
-    }
-
-    // Инициализируем защиту от ботов
-    initBotProtection();
-
-    // Проверяем лимит при загрузке страницы
-    checkUserLimit();
-
-        });
-    }
-
-    if (window.jQuery) {
-        startRunaApp();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startRunaApp);
     } else {
-        var jq = document.createElement('script');
-        jq.src = 'vendor/jquery-3.7.1.min.js';
-        jq.onload = startRunaApp;
-        document.head.appendChild(jq);
+        startRunaApp();
     }
 })();
 
