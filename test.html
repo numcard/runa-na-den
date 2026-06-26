@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руна дня — тестовая страница</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="runa-na-den-style.tilda.css">
+
+<!-- Фон и тестовые стили страницы -->
+<style>
+/* ---------- фон ---------- */
+html {
+  height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  background: linear-gradient(145deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+/* ---------- шапка ---------- */
+.test-header {
+  width: 100%;
+  max-width: 720px;
+  margin: 20px auto 0;
+  padding: 18px 24px;
+  text-align: center;
+}
+.test-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 400;
+  color: #e8d5b7;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.test-header p {
+  margin: 0;
+  font-size: 15px;
+  color: #9b8c7a;
+}
+
+/* ---------- карточка виджета ---------- */
+.test-card {
+  width: 100%;
+  max-width: 620px;
+  margin: 12px 20px 20px;
+  padding: 30px 20px 40px;
+  background: rgba(232, 213, 183, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(232, 213, 183, 0.15);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+/* Фиксируем высоту — чтобы не скакал при смене экранов */
+.test-card .runy-container {
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Светлый текст руны на тёмном фоне */
+.test-card .runy-reveal-text {
+  color: #e8d5b7;
+}
+.test-card .runy-reveal-text strong {
+  color: #f5e7d0;
+}
+.test-card #runy-getanswer {
+  margin: 20px auto 20px;
+}
+
+/* ---------- панель отладки ---------- */
+.test-debug {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 20px 40px;
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(114, 184, 77, 0.2);
+  border-radius: 12px;
+  font-size: 14px;
+  color: #aacf9a;
+  line-height: 1.6;
+}
+.test-debug dt {
+  display: inline;
+  font-weight: 600;
+  color: #d4e8ca;
+}
+.test-debug dd {
+  display: inline;
+  margin: 0 16px 0 4px;
+}
+.test-debug a {
+  color: #8bbf6d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.test-debug a:hover {
+  color: #b8e09e;
+}
+
+/* ---------- футер ---------- */
+.test-footer {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 20px 30px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b5d4d;
+}
+.test-footer a {
+  color: #8b7d6d;
+}
+
+/* ---------- адаптив ---------- */
+@media (max-width: 480px) {
+  .test-header h1 { font-size: 22px; }
+  .test-card { padding: 20px 12px 30px; }
+}
+</style>
+</head>
+<body>
+
+<header class="test-header">
+  <h1>✧ Руна дня ✧</h1>
+  <p>Тестовая страница для отладки виджета</p>
+</header>
+
+<main class="test-card">
+  <div class="runy-tilda-root">
+    <div class="runy-container">
+      <button type="button" id="runy-getanswer" class="runy-btn-2">Начать гадание</button>
+      <div class="runy-wrapper">
+        <div class="runy-choose-card-text">Выберите руну</div>
+        <div id="runy-fan" class="runy-fan"></div>
+      </div>
+      <div class="runy-revealed-wrapper">
+        <div id="runy-revealed-card" class="runy-revealed-card"></div>
+        <div id="runy-reveal-text" class="runy-reveal-text"></div>
+      </div>
+      <div id="runy-answer-block" style="display: none"></div>
+      <button type="button" id="runy-ask-again" class="runy-btn-2" style="display: none">Гадать еще раз</button>
+      <div class="runy-loading runy-invisible">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Панель отладки -->
+<aside class="test-debug">
+  <dl>
+    <dt>Ресурсы:</dt>
+    <dd>CSS: <code>runa-na-den-style.tilda.css</code></dd>
+    <dd>JS: <code>runa-na-den-tilda.js</code></dd>
+    <dd>Изображения: <code>images/</code></dd>
+  </dl>
+  <p style="margin:4px 0 0">
+    🔍 Выбранная руна отображается в <strong>консоли браузера</strong> (F12 → Console).
+    <br>
+    <a href="index.html">← На основную страницу</a>
+  </p>
+</aside>
+
+<footer class="test-footer">
+  <p>Тестовый стенд · не для продакшена</p>
+</footer>
+
+<!-- Конфиг виджета -->
+<script>
+window.runaNaDenAjax = {
+  images_base: "images/runy/"
+};
+</script>
+
+<!-- Подключаем внешний JS (виджет) -->
+<script src="runa-na-den-tilda.js"></script>
+
+<!-- Слушатель для отладки в консоли -->
+<script>
+(function() {
+  var origSend = window.runaNaDenAjax;
+  var origTexts = null;
+  try {
+    // Перехватываем выбор карты через мутацию DOM
+    var observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(m) {
+        if (m.type !== 'childList') return;
+        var revealed = document.querySelector('#runy-reveal-text');
+        if (revealed && revealed.innerHTML && revealed.innerHTML.indexOf('<strong>') !== -1) {
+          var match = revealed.innerHTML.match(/<strong>([^<]+)<\/strong>/);
+          if (match) {
+            console.log('%c🔮 Руна дня (тест)', 'font-size:16px; font-weight:bold; color:#72b84d;');
+            console.log('  Название: %c' + match[1], 'font-weight:bold; color:#e8d5b7;');
+            console.log('  Толкование:', revealed.innerHTML);
+          }
+        }
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
