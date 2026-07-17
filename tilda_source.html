@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руна дня — офлайн</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+/*
+  Адаптив для Zero Block #rec2467027961
+  Можно также вставить в Настройки сайта → CSS / HTML в head
+*/
+#rec2467027961,
+#rec2467027961 .t396 {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+#rec2467027961 .t396__artboard,
+#rec2467027961 .t396__filter,
+#rec2467027961 .t396__carrier {
+  width: 100% !important;
+  max-width: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+#rec2467027961 .t396__artboard {
+  height: auto !important;
+  min-height: 900px !important;
+  transform: none !important;
+}
+
+#rec2467027961 .t396__filter {
+  height: 100% !important;
+  min-height: 900px !important;
+}
+
+#rec2467027961 .t396__carrier {
+  height: auto !important;
+  min-height: 900px !important;
+  position: relative !important;
+}
+
+#rec2467027961 .t396__elem,
+#rec2467027961 .tn-elem {
+  overflow: visible !important;
+  max-width: 100% !important;
+}
+
+#rec2467027961 .t396__artboard.t396__artboard_scale,
+#rec2467027961 .t396__artboard[class*="artboard_scale"] {
+  transform: none !important;
+  transform-origin: top center !important;
+}
+
+/* HTML-элемент / виджет — 600px по высоте */
+#rec2467027961 .t396__elem[data-elem-type="html"],
+#rec2467027961 .tn-elem[data-elem-type="html"],
+#rec2467027961 .t396__elem:has(.runy-tilda-root),
+#rec2467027961 .tn-elem:has(.runy-tilda-root) {
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 600px !important;
+  margin-left: 0 !important;
+  overflow: visible !important;
+}
+
+#rec2467027961 .tn-atom__html,
+#rec2467027961 .tn-atom {
+  height: auto !important;
+  min-height: inherit;
+  overflow: visible !important;
+}
+
+#rec2467027961 .runy-tilda-root {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto;
+  overflow: visible !important;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  min-height: 600px !important;
+  box-sizing: border-box;
+}
+
+#rec2467027961 .runy-tilda-root .runy-container {
+  min-height: 420px !important;
+}
+
+#rec2467027961 .runy-tilda-root .runy-wrapper.show {
+  min-height: 260px;
+  padding-top: 40px !important;
+  padding-bottom: 140px;
+}
+
+@media screen and (max-width: 960px) {
+  #rec2467027961 .t396__artboard,
+  #rec2467027961 .t396__filter,
+  #rec2467027961 .t396__carrier {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    min-height: 920px !important;
+  }
+
+  #rec2467027961 .t396__artboard,
+  #rec2467027961 .t396__carrier {
+    height: auto !important;
+  }
+
+  #rec2467027961 .t396__elem[data-elem-type="html"],
+  #rec2467027961 .tn-elem[data-elem-type="html"],
+  #rec2467027961 .t396__elem:has(.runy-tilda-root),
+  #rec2467027961 .tn-elem:has(.runy-tilda-root),
+  #rec2467027961 .runy-tilda-root {
+    width: 100% !important;
+    left: 0 !important;
+    min-height: 600px !important;
+  }
+
+  #rec2467027961 .runy-tilda-root {
+    padding-top: 56px;
+    padding-bottom: 32px;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-container {
+    min-height: 380px !important;
+    margin: 12px auto !important;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-wrapper.show {
+    padding-top: 40px !important;
+    min-height: 240px;
+    padding-bottom: 120px;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-fan {
+    margin-top: 20px !important;
+  }
+
+  #rec2467027961 .runy-tilda-root #runy-getanswer {
+    margin: 20px auto 16px !important;
+  }
+
+  #rec2467027961 .runy-tilda-root #runy-ask-again {
+    margin: 16px auto !important;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-revealed-wrapper {
+    margin-top: 12px;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-revealed-card {
+    width: min(184px, 42vw);
+    height: auto;
+    aspect-ratio: 184 / 252;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-reveal-text {
+    margin-top: 12px;
+    padding: 0 16px;
+    font-size: clamp(14px, 4vw, 18px);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  #rec2467027961 .t396__artboard,
+  #rec2467027961 .t396__filter,
+  #rec2467027961 .t396__carrier {
+    min-height: 960px !important;
+  }
+
+  #rec2467027961 .runy-tilda-root {
+    min-height: 600px !important;
+    padding-top: 48px;
+    padding-bottom: 28px;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-container {
+    max-width: 100%;
+    min-height: 380px !important;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-btn-2 {
+    width: min(379px, calc(100% - 16px));
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-btn-2__text {
+    font-size: clamp(13px, 4.2vw, 17px);
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-revealed-card {
+    width: min(184px, 46vw);
+    height: auto;
+    aspect-ratio: 184 / 252;
+  }
+
+  #rec2467027961 .runy-tilda-root .runy-reveal-text {
+    max-width: 100%;
+    padding: 0 12px;
+    font-size: clamp(14px, 4.2vw, 18px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #rec2467027961 .t396__artboard,
+  #rec2467027961 .t396__filter,
+  #rec2467027961 .t396__carrier {
+    min-height: 980px !important;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  #rec2467027961 .runy-tilda-root .runy-btn-2__text {
+    font-size: 13px;
+  }
+}
+
+/* Стили «Руна дня» — без overflow:hidden (веер карт иначе обрезается) */
+.runy-tilda-root {
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+  box-sizing: border-box;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  min-height: 600px;
+}
+
+.runy-tilda-root .runy-container {
+  margin: 20px auto;
+  width: 100%;
+  max-width: 600px;
+  min-height: 420px;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.runy-tilda-root .runy-container *,
+.runy-tilda-root .runy-container *::before,
+.runy-tilda-root .runy-container *::after {
+  box-sizing: border-box;
+}
+
+.runy-tilda-root .runy-btn-2 {
+  position: relative;
+  display: block;
+  width: min(379px, 100%);
+  max-width: 100%;
+  margin: 10px auto 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  outline: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.runy-tilda-root .runy-btn-2__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  pointer-events: none;
+}
+
+.runy-tilda-root .runy-btn-2__text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  font-size: clamp(14px, 4.2vw, 18px);
+  font-weight: 700;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.runy-tilda-root .runy-btn-2:hover {
+  transform: translateY(-2px);
+}
+
+.runy-tilda-root .runy-btn-2:active,
+.runy-tilda-root .runy-btn-2.runy-btn-2--active {
+  transform: translateY(2px);
+  opacity: 0.9;
+}
+
+.runy-tilda-root #runy-getanswer {
+  margin: clamp(24px, 8vw, 80px) auto 20px;
+  display: block;
+}
+
+.runy-tilda-root #runy-ask-again {
+  margin: 20px auto;
+  display: block;
+}
+
+.runy-tilda-root #runy-answer-block {
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  border: 2px solid #72b84d;
+  font-size: 18px;
+  font-family: "EB Garamond", Georgia, serif;
+  line-height: 1.5;
+  text-align: center;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s ease;
+}
+
+.runy-tilda-root .runy-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0 0;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.runy-tilda-root .runy-invisible {
+  display: none !important;
+}
+
+.runy-tilda-root .runy-loading .loading-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #72b84d;
+  animation: runyTildaLoading 1.5s infinite ease-in-out;
+}
+
+.runy-tilda-root .runy-loading .loading-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.runy-tilda-root .runy-loading .loading-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes runyTildaLoading {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.runy-tilda-root .runy-wrapper {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  opacity: 0;
+  transition: opacity 1s ease;
+  margin-top: 0 !important;
+  padding-top: 20px !important;
+  overflow: visible;
+}
+
+.runy-tilda-root .runy-wrapper.show {
+  display: flex;
+  opacity: 1;
+  min-height: 220px;
+  padding-bottom: 140px;
+  overflow: visible;
+}
+
+.runy-tilda-root .runy-choose-card-text {
+  display: none !important;
+}
+
+.runy-tilda-root .runy-fan {
+  order: 1;
+  position: relative;
+  height: 10px;
+  width: 0;
+  margin-top: 10px !important;
+  overflow: visible;
+}
+
+.runy-tilda-root .runy-card {
+  position: absolute;
+  width: 92px;
+  height: 126px;
+  left: -46px;
+  top: 0;
+  transform-origin: center bottom;
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  cursor: pointer;
+  perspective: 800px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.runy-tilda-root .runy-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.runy-tilda-root .runy-card:focus-visible .runy-card-inner {
+  transform: translateY(-11px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5), 0 0 0 2px #667eea;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .runy-tilda-root .runy-card:hover .runy-card-inner {
+    transform: translateY(-11px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+}
+
+.runy-tilda-root .runy-card-inner .runy-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.runy-tilda-root .runy-card-inner .runy-back {
+  background-color: #4a5568;
+}
+
+.runy-tilda-root .runy-card-inner .runy-front {
+  transform: rotateY(180deg);
+  background-color: #764ba2;
+}
+
+/* Сжимаем карты только если Tilda НЕ scale'ит десктоп-артборд */
+@media (max-width: 768px) {
+  .runy-tilda-root:not(.runy--tilda-scaled) .runy-card {
+    width: 80px;
+    height: 110px;
+    left: -40px;
+  }
+}
+
+@media (max-width: 390px) {
+  .runy-tilda-root:not(.runy--tilda-scaled) .runy-card {
+    width: 67px;
+    height: 92px;
+    left: -33.5px;
+  }
+}
+
+@media (max-width: 320px) {
+  .runy-tilda-root:not(.runy--tilda-scaled) .runy-card {
+    width: 60px;
+    height: 82px;
+    left: -30px;
+  }
+}
+
+.runy-tilda-root .runy-revealed-wrapper {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.runy-tilda-root .runy-revealed-card {
+  width: 184px;
+  height: 252px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 17px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, -600px, 0) scale(0.5) rotate(15deg);
+  transition: none;
+  will-change: auto;
+  backface-visibility: hidden;
+}
+
+.runy-tilda-root .runy-revealed-card.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  transition:
+    transform 2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.9s ease-out;
+  will-change: transform, opacity;
+}
+
+.runy-tilda-root .runy-reveal-text {
+  opacity: 0;
+  transition: opacity 0.8s ease-in;
+  margin-top: 16px;
+  padding: 0 16px;
+  color: #ffffff;
+  font-size: clamp(15px, 4.2vw, 18px);
+  font-family: "EB Garamond", Georgia, serif;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.runy-tilda-root .runy-reveal-text strong {
+  color: #ffffff;
+}
+
+.runy-tilda-root .runy-reveal-text.show {
+  opacity: 1;
+}
+
+/* ≤960px — чуть компактнее, десктоп не трогаем */
+@media screen and (max-width: 960px) {
+  .runy-tilda-root {
+    padding-top: 56px;
+    padding-bottom: 32px;
+    min-height: 600px;
+  }
+
+  .runy-tilda-root .runy-container {
+    margin: 12px auto;
+    min-height: 380px;
+  }
+
+  .runy-tilda-root .runy-wrapper {
+    padding-top: 16px !important;
+  }
+
+  .runy-tilda-root .runy-wrapper.show {
+    min-height: 240px;
+    padding-top: 40px !important;
+    padding-bottom: 120px;
+  }
+
+  .runy-tilda-root .runy-fan {
+    margin-top: 20px !important;
+  }
+
+  .runy-tilda-root #runy-getanswer {
+    margin: 20px auto 16px;
+  }
+
+  .runy-tilda-root #runy-ask-again {
+    margin: 16px auto;
+  }
+
+  .runy-tilda-root .runy-revealed-wrapper {
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .runy-tilda-root .runy-revealed-card {
+    width: min(184px, 42vw);
+    height: auto;
+    aspect-ratio: 184 / 252;
+  }
+
+  .runy-tilda-root .runy-reveal-text {
+    margin-top: 12px;
+    max-width: 100%;
+    padding: 0 16px;
+    font-size: clamp(14px, 4vw, 18px);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .runy-tilda-root {
+    padding-top: 48px;
+    padding-bottom: 28px;
+  }
+
+  .runy-tilda-root .runy-container {
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+
+  .runy-tilda-root .runy-btn-2__text {
+    padding: 0 12px;
+  }
+
+  .runy-tilda-root .runy-revealed-card {
+    width: min(184px, 46vw);
+    border-radius: 14px;
+  }
+
+  .runy-tilda-root .runy-reveal-text {
+    padding: 0 12px;
+    line-height: 1.45;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .runy-tilda-root .runy-btn-2__text {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  .runy-tilda-root .runy-revealed-card {
+    width: min(140px, 50vw);
+    border-radius: 12px;
+  }
+
+  .runy-tilda-root .runy-reveal-text {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+}
+
+</style></head><body>
+<div class="runy-tilda-root">
+  <div class="runy-container">
+    <button type="button" id="runy-getanswer" class="runy-btn-2">
+      <img class="runy-btn-2__img" src="https://optim.tildacdn.com/tild3439-6163-4261-b961-303464326165/-/resize/379x/-/format/webp/image-Photoroom_2_1.png.webp" alt="">
+      <span class="runy-btn-2__text">Начать гадание</span>
+    </button>
+    <div class="runy-wrapper">
+      <div class="runy-choose-card-text">Выберите руну</div>
+      <div id="runy-fan" class="runy-fan"></div>
+    </div>
+    <div class="runy-revealed-wrapper">
+      <div id="runy-revealed-card" class="runy-revealed-card"></div>
+      <div id="runy-reveal-text" class="runy-reveal-text"></div>
+    </div>
+    <div id="runy-answer-block" style="display: none"></div>
+    <button type="button" id="runy-ask-again" class="runy-btn-2" style="display: none">
+      <img class="runy-btn-2__img" src="https://optim.tildacdn.com/tild3439-6163-4261-b961-303464326165/-/resize/379x/-/format/webp/image-Photoroom_2_1.png.webp" alt="">
+      <span class="runy-btn-2__text">Гадать еще раз</span>
+    </button>
+    <div class="runy-loading runy-invisible">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+  </div>
+</div>
+<script>
+window.runaNaDenAjax = { images_base: "images/runy/" };
+</script>
+<script>
+/**
+ * «Руна дня» — виджет без jQuery (vanilla JS).
+ * Колода 55 карт (прямые + перевёрнутые позиции).
+ */
+;(function bootstrapRunaTilda() {
+    window.runaNaDenAjax = window.runaNaDenAjax || {
+        images_base: 'images/runy/'
+    };
+
+    var TOTAL_CARDS = 55;
+
+    function runaTildaImagesUrl() {
+        var base = runaNaDenAjax.images_base || 'images/runy/';
+        if (base.slice(-1) !== '/') {
+            base += '/';
+        }
+        try {
+            return new URL(base, window.location.href).href;
+        } catch (e) {
+            return base;
+        }
+    }
+
+    var RUNA_BACK_URL = 'https://static.tildacdn.com/tild6461-3461-4639-b131-663032353566/_mini.png';
+
+    var RUNA_IMAGES = {
+        1: 'https://static.tildacdn.com/tild6434-3063-4438-b337-613832373433/1_mini.png',
+        2: 'https://static.tildacdn.com/tild3062-3434-4462-b732-386534306130/2_mini.png',
+        3: 'https://static.tildacdn.com/tild3833-3931-4561-a161-366332656431/3_mini.png',
+        4: 'https://static.tildacdn.com/tild3732-3865-4665-b535-356230343531/4_mini.png',
+        5: 'https://static.tildacdn.com/tild3838-3666-4532-a361-643030393035/5_mini.png',
+        6: 'https://static.tildacdn.com/tild6665-3364-4266-a333-373639393333/6_mini.png',
+        7: 'https://static.tildacdn.com/tild3830-6261-4231-b730-333033326138/7_mini.png',
+        8: 'https://static.tildacdn.com/tild6430-3637-4331-a136-633864633762/8_mini.png',
+        9: 'https://static.tildacdn.com/tild6365-6434-4639-a264-653539393466/9_mini.png',
+        10: 'https://static.tildacdn.com/tild6163-6265-4361-a463-653333396564/10_mini.png',
+        11: 'https://static.tildacdn.com/tild3663-3464-4336-a534-393737666235/11_mini.png',
+        12: 'https://static.tildacdn.com/tild6264-3936-4336-b134-666133316439/12_mini.png',
+        13: 'https://static.tildacdn.com/tild6263-3266-4535-a435-326332323433/13_mini.png',
+        14: 'https://static.tildacdn.com/tild3731-3063-4334-b262-343930346462/14_mini.png',
+        15: 'https://static.tildacdn.com/tild3530-6436-4330-b438-333731633334/15_mini.png',
+        16: 'https://static.tildacdn.com/tild3436-6232-4665-b430-613966316461/16_mini.png',
+        17: 'https://static.tildacdn.com/tild3462-3230-4562-b164-633230623331/17_mini.png',
+        18: 'https://static.tildacdn.com/tild3136-3837-4365-b861-313364356532/18_mini.png',
+        19: 'https://static.tildacdn.com/tild6237-6436-4336-b534-643132363336/19_mini.png',
+        20: 'https://static.tildacdn.com/tild6166-3435-4331-b363-653661613366/20_mini.png',
+        21: 'https://static.tildacdn.com/tild3366-3736-4339-a265-656664376637/21_mini.png',
+        22: 'https://static.tildacdn.com/tild3832-6133-4539-b735-393061613331/22_mini.png',
+        23: 'https://static.tildacdn.com/tild6331-3033-4538-b461-316432616161/23_mini.png',
+        24: 'https://static.tildacdn.com/tild3362-3836-4565-a237-326236376537/24_mini.png',
+        25: 'https://static.tildacdn.com/tild6661-3931-4261-a536-656432336463/25_mini.png',
+        26: 'https://static.tildacdn.com/tild3164-3461-4139-b562-633336326434/26_mini.png',
+        27: 'https://static.tildacdn.com/tild3434-3662-4465-b333-373032333162/27_mini.png',
+        28: 'https://static.tildacdn.com/tild3733-6638-4836-b535-653266346365/28_mini.png',
+        29: 'https://static.tildacdn.com/tild3131-6261-4230-b163-613466396539/29_mini.png',
+        30: 'https://static.tildacdn.com/tild6261-3135-4234-a165-666234346339/30_mini.png',
+        31: 'https://static.tildacdn.com/tild3835-6534-4638-b765-356534616130/31_mini.png',
+        32: 'https://static.tildacdn.com/tild6663-3836-4731-a362-373463613830/32_mini.png',
+        33: 'https://static.tildacdn.com/tild3365-3330-4831-b832-666365633837/33_mini.png',
+        34: 'https://static.tildacdn.com/tild3366-3631-4235-a432-323538666563/34_mini.png',
+        35: 'https://static.tildacdn.com/tild3439-6434-4531-b138-613835333964/35_mini.png',
+        36: 'https://static.tildacdn.com/tild3962-3838-4566-b132-616639636634/36_mini.png',
+        37: 'https://static.tildacdn.com/tild3132-3432-4164-b434-333131386135/37_mini.png',
+        38: 'https://static.tildacdn.com/tild3936-3664-4032-a435-363232653339/38_mini.png',
+        39: 'https://static.tildacdn.com/tild3965-6135-4533-b264-666165316564/39_mini.png',
+        40: 'https://static.tildacdn.com/tild6130-3038-4862-b363-373131396131/40_mini.png',
+        41: 'https://static.tildacdn.com/tild6335-3233-4263-b863-666565323338/41_mini.png',
+        42: 'https://static.tildacdn.com/tild3061-6561-4863-a562-313234303661/42_mini.png',
+        43: 'https://static.tildacdn.com/tild6631-3336-4530-a331-613930613139/43_mini.png',
+        44: 'https://static.tildacdn.com/tild3261-6266-4237-b435-303438313435/44_mini.png',
+        45: 'https://static.tildacdn.com/tild3961-3463-4461-b132-333533363034/45_mini.png',
+        46: 'https://static.tildacdn.com/tild6263-3331-4363-a239-653930636536/46_mini.png',
+        47: 'https://static.tildacdn.com/tild3234-3431-4130-b464-653835313461/47_mini.png',
+        48: 'https://static.tildacdn.com/tild3764-3338-4561-b531-636332616566/48_mini.png',
+        49: 'https://static.tildacdn.com/tild6333-6532-4230-b930-623430323862/49_mini.png',
+        50: 'https://static.tildacdn.com/tild3866-3835-4165-b562-326638623762/50_mini.png',
+        51: 'https://static.tildacdn.com/tild6139-3135-4635-b833-633366626636/51_mini.png',
+        52: 'https://static.tildacdn.com/tild3465-3031-4265-b664-346535643437/52_mini.png',
+        53: 'https://static.tildacdn.com/tild3633-3334-4233-b965-366433643031/53_mini.png',
+        54: 'https://static.tildacdn.com/tild3939-6663-4333-a435-353034383565/54_mini.png',
+        55: 'https://static.tildacdn.com/tild3263-6232-4239-b838-396563333266/55_mini.png'
+    };
+
+    function getRunaImageUrl(cardNumber) {
+        return RUNA_IMAGES[cardNumber] || '';
+    }
+
+    /* ---- Имена рун для aria-label ---- */
+    var RUNA_NAMES = [
+        '',
+        'Феху', 'Феху', 'Уруз', 'Уруз', 'Турисаз', 'Турисаз',
+        'Ансуз', 'Ансуз', 'Райдо', 'Райдо', 'Кано', 'Кано',
+        'Гебо', 'Вуньо', 'Вуньо', 'Хагалаз', 'Наутиз', 'Наутиз',
+        'Иса', 'Йера', 'Эйваз', 'Перто', 'Перто', 'Альгиз', 'Альгиз',
+        'Соулу', 'Тейваз', 'Тейваз', 'Беркана', 'Беркана',
+        'Эваз', 'Эваз', 'Манназ', 'Манназ', 'Лагуз', 'Лагуз',
+        'Ингуз', 'Одал', 'Одал', 'Дагаз', 'Ак', 'Ак',
+        'Эск', 'Эск', 'Юр', 'Юр', 'Йор', 'Йор', 'Эар', 'Эар',
+        'Квеорт', 'Кальк', 'Кальк', 'Стан', 'Гар'
+    ];
+
+    var RUNA_DAY_TEXTS = {
+        1: '<strong>Феху</strong> — Боги милостивы и Норны благосклонны к тебе! Время удовлетворения твоих материальных потребностей. Прими происходящее радостно. Используй ситуацию с максимальной выгодой для себя и окружающих. Поделись тем, что имеешь — к тебе вернётся в троекратном размере.',
+        2: '<strong>Феху</strong> (перевёрнутая) — Время потерь. Ты допустил ошибку. Разберись, где и в чём именно: упущенный шанс, напрасные траты или отказ в помощи, когда ты мог её оказать.',
+        3: '<strong>Уруз</strong> — Пришло время активных действий. Возьми силу в свои руки! Поставь цель и иди к ней. Не получается старыми методами — смени привычки и примени новый опыт. Просто бери и делай.',
+        4: '<strong>Уруз</strong> (перевёрнутая) — Полный контроль эмоций! Не ищи виновных — в твоей ситуации никто не виноват, кроме тебя самого. Пойми, где ты боролся с ветряными мельницами и истощил себя.',
+        5: '<strong>Турисаз</strong> — Руби со всей силы и со всего маху! Иди напролом. Для тебя нет преград. Не взирая ни на кого, делай что считаешь правильным. Просто делай — потому что можешь.',
+        6: '<strong>Турисаз</strong> (перевёрнутая) — Ты следуешь не по своему пути. Усмири гнев, ярость и иные деструктивные эмоции. Осознай, что обстоятельства сейчас сильнее тебя. Замри, выжди, набирайся сил.',
+        7: '<strong>Ансуз</strong> — Боги дают ответы на твои вопросы — они уже в пространстве вокруг тебя! Любое случайно услышанное слово, фраза, ассоциация могут стать толчком к пониманию твоей ситуации.',
+        8: '<strong>Ансуз</strong> (перевёрнутая) — Тебя не слышат, и ты не слышишь. Вокруг паутина обмана и лжи. Больше молчи, больше слушай. Собирай информацию и думай, как всё исправить.',
+        9: '<strong>Райдо</strong> — Дорога под твоими ногами стелется гладко. Вирд выстроен. Будь честен, правдив и справедлив. Оценивай ситуацию и свои возможности ясно и трезво.',
+        10: '<strong>Райдо</strong> (перевёрнутая) — Ты поступаешь не по правде, в разрез со своими принципами. Возможно, свернул не туда или поступил с кем-то не по чести. Остановись. Эта дорога ведёт не к добру.',
+        11: '<strong>Кано</strong> — Пришло время реализовать весь свой внутренний потенциал. Направь пламя своей души к мечте. Какой бы сферы ни касался твой вопрос — у тебя всё получится, если сохранишь чистоту мыслей и доброту сердца.',
+        12: '<strong>Кано</strong> (перевёрнутая) — То, что твоё пламя погасло сейчас, не значит, что завтра его не разожгут снова. Нет ничего вечного и нет ничего невозможного. Следующий период принесёт много удивительного — потерпи.',
+        13: '<strong>Гебо</strong> — Блюди Закон Равновесия на его светлой стороне. Не бери чужого. Отдавай что-то взамен даров. В отношениях дай свободу и пространство. Помни: отношения строятся на взаимной любви и понимании.',
+        14: '<strong>Вуньо</strong> — Период истинного счастья и радости. Он недолог — жизнь переменчива. Наслаждайся и набирайся сил. Они тебе скоро понадобятся.',
+        15: '<strong>Вуньо</strong> (перевёрнутая) — В твоём сердце печаль. Отстранись от этих чувств, включи разум. Потерпи ещё чуть-чуть — скоро всё изменится к лучшему. Процесс уже запущен.',
+        16: '<strong>Хагалаз</strong> — Один из самых сложных периодов твоей жизни. Но нет времени для отчаяния. Не сопротивляйся — Хагалаз сильнее тебя. Не планируй, не контролируй. Всё, что происходит, приведёт к лучшему.',
+        17: '<strong>Наутиз</strong> — Что бы сейчас ни происходило — кто-то обязательно протянет тебе руку помощи. Нити Судьбы уже выстраиваются в нужную сторону. Будь готов.',
+        18: '<strong>Наутиз</strong> (перевёрнутая) — Острая нужда в чём-либо. Выбирай: плыть по течению и ждать спасительного берега, или унять гордость и попросить о помощи.',
+        19: '<strong>Иса</strong> — Время замереть и оценить себя холодно и отстранённо. Подумай, что тебе действительно нужно, а что мешает расти. Сконцентрируйся на себе. Время обрести новые знания.',
+        20: '<strong>Йера</strong> — Время взвесить чашу весов. Что оставить, от чего избавиться? Решай не спеша. Помни: какие семена посеешь — такой урожай и соберёшь.',
+        21: '<strong>Эйваз</strong> — Всё происходящее — закономерное следствие предыдущих шагов. Судьба даёт шанс всё исправить. Прояви мудрость и терпение. Принимай решения без оглядки и сожаления.',
+        22: '<strong>Перто</strong> — Удача на твоей стороне. Не бойся рисковать. Не упусти тот шанс, что так щедро послан тебе Богами!',
+        23: '<strong>Перто</strong> (перевёрнутая) — Остановись, спрячься, затаись. Не болтай лишнего. Тщательно взвешивай каждый шаг. Не планируй будущее — Вирд сейчас слишком шаток.',
+        24: '<strong>Альгиз</strong> — Ты под сенью Богов. Очисти сердце и дух от тьмы. Не позволяй никому влиять на тебя. Прислушайся к интуиции — это убережёт от опасности.',
+        25: '<strong>Альгиз</strong> (перевёрнутая) — Ты беззащитен. Кто-то желает тебе зла. Будь внимателен, осмотрителен и осторожен. Справишься ли сам? Если нет — немедленно проси помощи.',
+        26: '<strong>Соулу</strong> — Время исполнения желаний. Успех и удача на твоей стороне. Отбрось эгоизм и сомнения. Прояви стойкость на пути к цели. Помни об окружении и ответственности за него.',
+        27: '<strong>Тейваз</strong> — Вижу цель, не вижу преград! Но не забывай о справедливости и чести. Если на пути придётся чем-то пожертвовать внутри себя — не задумывайся ни на миг.',
+        28: '<strong>Тейваз</strong> (перевёрнутая) — Время посмотреть на себя откровенно и непредвзято. Оцени слабые и тёмные стороны. Признай их и изменись, иначе произойдёт непоправимое.',
+        29: '<strong>Беркана</strong> — Продолжай взращивать своё дело. Ты на верном пути. Дальше — благополучие и процветание. Неси свет в мир. Будь заботлив и терпелив к родным.',
+        30: '<strong>Беркана</strong> (перевёрнутая) — Умерь пыл и эгоцентризм. Перестань жалеть себя. Пойми, что мешает расти. Не жди быстрого результата — на всё нужно время.',
+        31: '<strong>Эваз</strong> — Грядут благие перемены. Не сопротивляйся им. Используй это время для обретения гармонии и целостности внутри себя и с окружающим миром.',
+        32: '<strong>Эваз</strong> (перевёрнутая) — Научись доверять своей Судьбе и принимать то, что дано Свыше.',
+        33: '<strong>Манназ</strong> — Боги милосердны. Вознаграждение по заслугам не за горами.',
+        34: '<strong>Манназ</strong> (перевёрнутая) — Чтобы понять, что происходит, просто взгляни в зеркало. Все причины в тебе, и пути решения — в твоих руках.',
+        35: '<strong>Лагуз</strong> — Твои чувства и интуиция помогут выбрать верный путь.',
+        36: '<strong>Лагуз</strong> (перевёрнутая) — Отключи эмоции, включи разум. Выход есть всегда, даже если ты его не видишь. Если не можешь найти сам — попроси помощи.',
+        37: '<strong>Ингуз</strong> — Время сеять урожай. Чтобы семена взошли, вложи в них свою энергию. Ингуз не любит зла — откажись от его проявлений и получишь желаемое.',
+        38: '<strong>Одал</strong> — Светлое время. Ты защищён от всякого зла. Избавься от старого и изжитого. Если требуются вложения — делай их. Всё окупится сполна.',
+        39: '<strong>Одал</strong> (перевёрнутая) — Не отказывайся от прошлого! Твой опыт — залог счастливого будущего. Сбрось ограничения, расширь горизонт. Неблагоприятный период для бизнеса и отношений.',
+        40: '<strong>Дагаз</strong> — Время активных перемен! Меняйся, трансформируйся, преображайся! Отринь страх и сомнения. Доверься Судьбе — Боги на твоей стороне.',
+        41: '<strong>Ак</strong> — Время пассивной силы: выносливости, стабильности, статичности. Тебе предстоит пройти испытания. Соберись духом, держись стойко. Вспомни свой Род и воззови к Богам за Силой.',
+        42: '<strong>Ак</strong> (перевёрнутая) — Ты проявил слабоволие, не внял зову Рода и отверг помощь Богов. Теперь вымаливай ещё один шанс. Вложи максимум усилий, чтобы выровнять позицию.',
+        43: '<strong>Эск</strong> — Боги благоволят тебе. Ты на пике творческого и духовного развития. Ты в центре внимания, привлекаешь светом и мудростью. Впереди — процветание и успех. Дерзай!',
+        44: '<strong>Эск</strong> (перевёрнутая) — Ты лишён Божественной Поддержки из-за высокомерия. Ложь, клевета и сплетни — вот на что обратить внимание. Открой глаза, пока иллюзии тебя не погубили.',
+        45: '<strong>Юр</strong> — Важный этап. Ты долго трудился и приобрёл все навыки, чтобы справиться с проблемами. От того, как ты справишься, зависит твоё дальнейшее будущее.',
+        46: '<strong>Юр</strong> (перевёрнутая) — Тяжёлый период. Шансы, данные Богами, упущены. В жизни настал период разрушения. Пересмотри отношения с окружающими. У тебя есть шанс начать сначала.',
+        47: '<strong>Йор</strong> — Символ гибкости. Охлади чувства, отстранись от ситуации. Посмотри на неё нейтрально. Прояви гибкость в мышлении. Дай ход интуиции и будь бдителен к врагам.',
+        48: '<strong>Йор</strong> (перевёрнутая) — Время упущено, границы пали. У тебя появился хитрый враг. Распахни глаза и пойми, кто он, пока не поздно. Враг может проявиться и как болезнь.',
+        49: '<strong>Эар</strong> — Руна неотвратимых перемен. Тот аспект жизни, в котором она проявилась, мертв. Прежние отношения не восстановятся. Шанс расстаться с прошлым и двигаться дальше.',
+        50: '<strong>Эар</strong> (перевёрнутая) — Руна очищения. Перемены сложны, но неотвратимы. Не сопротивляйся — трансформация будет болезненной. Доверься Судьбе и начни с чистого листа.',
+        51: '<strong>Квеорт</strong> — Процессы преобразования и обновления. Разрушай старое и создавай новое. Если не откажешься от устаревшего сам — Высшие Силы отнимут принудительно.',
+        52: '<strong>Кальк</strong> — Твоя интуиция обострена. Ты наполнен вдохновением и творчеством. В жизнь грядут положительные изменения. Твоё желание обязательно сбудется.',
+        53: '<strong>Кальк</strong> (перевёрнутая) — Шанс на исполнение мечты угас. Причина — нечестивые и эгоистичные наклонности. Возможно, ты тонешь в цепях физической или психической зависимости.',
+        54: '<strong>Стан</strong> — Время проявить закалённый характер и волю. Шаг за шагом, через терпеливое упорство ты проложишь путь к цели. Ты на верном пути. Продолжай.',
+        55: '<strong>Гар</strong> — Если ты служишь Одину — за тобой Сила Великого Всеотца. Ты всё делаешь правильно. Сражайся и добивайся желаемого. Сейчас лучший период твоей жизни. Если нет — Вирд в руках Судьбы, доверься Богам.'
+    };
+
+    function getRunaDayText(cardNumber) {
+        var n = parseInt(cardNumber, 10);
+        if (runaNaDenAjax.local_texts && runaNaDenAjax.local_texts[n]) {
+            return runaNaDenAjax.local_texts[n];
+        }
+        return RUNA_DAY_TEXTS[n] || 'Руна дня молчит — прислушайся к тишине и к своему первому импульсу.';
+    }
+
+    function makeFrontFace(cardNumber) {
+        var el = document.createElement('div');
+        el.className = 'runy-face runy-front';
+        el.setAttribute('data-rune-number', cardNumber);
+        el.style.backgroundImage = 'url(' + getRunaImageUrl(cardNumber) + ')';
+        el.style.backgroundColor = '#764ba2';
+        return el;
+    }
+
+    function applyRevealedCardStyle(cardEl, cardNumber) {
+        cardEl.style.backgroundImage = 'url(' + getRunaImageUrl(cardNumber) + ')';
+        cardEl.style.backgroundColor = '#764ba2';
+        cardEl.style.border = '';
+        cardEl.style.display = '';
+        cardEl.style.flexDirection = '';
+        cardEl.style.alignItems = '';
+        cardEl.style.justifyContent = '';
+        cardEl.style.color = '';
+        cardEl.style.fontFamily = '';
+        cardEl.style.fontSize = '';
+        cardEl.style.fontWeight = '';
+        cardEl.style.textAlign = '';
+        cardEl.style.lineHeight = '';
+        cardEl.innerHTML = '';
+    }
+
+    function fadeOut(el, ms, cb) {
+        if (!el) {
+            if (cb) cb();
+            return;
+        }
+        el.style.transition = 'opacity ' + ms + 'ms ease';
+        el.style.opacity = '0';
+        setTimeout(function () {
+            el.style.display = 'none';
+            el.style.transition = '';
+            if (cb) cb();
+        }, ms);
+    }
+
+    function fadeIn(el, ms, display, cb) {
+        if (!el) {
+            if (cb) cb();
+            return;
+        }
+        el.style.display = display || 'block';
+        el.style.opacity = '0';
+        requestAnimationFrame(function () {
+            el.style.transition = 'opacity ' + ms + 'ms ease';
+            el.style.opacity = '1';
+        });
+        setTimeout(function () {
+            el.style.transition = '';
+            if (cb) cb();
+        }, ms);
+    }
+
+    function startRunaApp() {
+        var rootEl = document.querySelector('.runy-tilda-root');
+        if (!rootEl) {
+            return;
+        }
+
+        function q(sel) {
+            return rootEl.querySelector(sel);
+        }
+
+        var canStart = true;
+        var selectedCardNumber = null;
+        var userQuestion = '';
+        var webhookResponse = null;
+        var isLoadingAnswer = false;
+        var firstInteractionTime = null;
+
+        var loadingEl = q('.runy-loading');
+        var loadingHome = loadingEl ? loadingEl.parentNode : null;
+
+        function restoreLoadingHome() {
+            if (loadingEl && loadingHome && loadingEl.parentNode !== loadingHome) {
+                loadingHome.appendChild(loadingEl);
+            }
+        }
+
+        function initBotProtection() {
+            function touch() {
+                if (!firstInteractionTime) {
+                    firstInteractionTime = Date.now();
+                }
+            }
+            document.addEventListener('mousemove', touch, { passive: true });
+            document.addEventListener('touchstart', touch, { passive: true });
+            document.addEventListener('click', touch);
+        }
+
+        function getTildaArtboard() {
+            return rootEl.closest('.t396__artboard') || rootEl.closest('.t396');
+        }
+
+        function isTildaScaled() {
+            var artboard = getTildaArtboard();
+            if (!artboard) {
+                return false;
+            }
+            if (artboard.classList.contains('t396__artboard_scale')) {
+                return true;
+            }
+            for (var i = 0; i < artboard.classList.length; i++) {
+                if (artboard.classList[i].indexOf('artboard_scale') !== -1) {
+                    return true;
+                }
+            }
+            var visualW = artboard.getBoundingClientRect().width;
+            var designW = artboard.offsetWidth || 0;
+            return designW > 0 && visualW > 0 && visualW / designW < 0.98;
+        }
+
+        function syncTildaScaleClass() {
+            rootEl.classList.toggle('runy--tilda-scaled', isTildaScaled());
+        }
+
+        function unclipTildaParents() {
+            var el = rootEl.parentElement;
+            var depth = 0;
+            while (el && depth < 8) {
+                if (el.classList) {
+                    if (el.classList.contains('t396__elem') ||
+                        el.classList.contains('tn-elem') ||
+                        el.classList.contains('t396__carrier') ||
+                        el.classList.contains('t396__artboard')) {
+                        el.style.overflow = 'visible';
+                    }
+                }
+                el = el.parentElement;
+                depth += 1;
+            }
+        }
+
+        /* В режиме scale Tilda — design-ширина; иначе визуальная/viewport */
+        function getContainerWidth() {
+            if (isTildaScaled()) {
+                return rootEl.clientWidth || window.innerWidth;
+            }
+            var rect = rootEl.getBoundingClientRect();
+            if (rect.width > 0) {
+                return rect.width;
+            }
+            return rootEl.clientWidth || window.innerWidth;
+        }
+
+        function isMobileDevice() {
+            return (
+                /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                window.innerWidth <= 768 ||
+                'ontouchstart' in window
+            );
+        }
+
+        function shuffleArray(array) {
+            var shuffled = array.slice();
+            for (var i = shuffled.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = shuffled[i];
+                shuffled[i] = shuffled[j];
+                shuffled[j] = t;
+            }
+            return shuffled;
+        }
+
+        function sendQuestionToWebhook(question, cardNumber) {
+            isLoadingAnswer = true;
+            var answer = getRunaDayText(cardNumber);
+            setTimeout(function () {
+                webhookResponse = answer;
+                isLoadingAnswer = false;
+            }, 150);
+        }
+
+        function waitForWebhookResponse(timeout) {
+            return new Promise(function (resolve, reject) {
+                if (webhookResponse !== null) {
+                    resolve(webhookResponse);
+                    return;
+                }
+                var timeoutId = setTimeout(function () {
+                    clearInterval(checkIntervalId);
+                    reject(new Error('Timeout'));
+                }, timeout);
+                var checkIntervalId = setInterval(function () {
+                    if (webhookResponse !== null) {
+                        clearTimeout(timeoutId);
+                        clearInterval(checkIntervalId);
+                        resolve(webhookResponse);
+                    }
+                }, 100);
+            });
+        }
+
+        function createCardFan() {
+            var fan = rootEl.querySelector('#runy-fan');
+            var newFan = fan.cloneNode(false);
+            fan.parentNode.replaceChild(newFan, fan);
+            fan = newFan;
+
+            var totalCards = TOTAL_CARDS;
+            var screenWidth = getContainerWidth();
+            var radius, totalAngle, slideDistance, flyDistance;
+
+            if (screenWidth <= 320) {
+                radius = 75;
+                totalAngle = 130;
+                slideDistance = 150;
+                flyDistance = 400;
+            } else if (screenWidth <= 390) {
+                radius = 95;
+                totalAngle = 130;
+                slideDistance = 170;
+                flyDistance = 450;
+            } else if (screenWidth <= 480) {
+                radius = 115;
+                totalAngle = 130;
+                slideDistance = 200;
+                flyDistance = 500;
+            } else if (screenWidth <= 768) {
+                radius = 155;
+                totalAngle = 130;
+                slideDistance = 230;
+                flyDistance = 550;
+            } else {
+                radius = 250;
+                totalAngle = 130;
+                slideDistance = 300;
+                flyDistance = 600;
+            }
+
+            var cardNumbers = [];
+            for (var c = 1; c <= totalCards; c++) {
+                cardNumbers.push(c);
+            }
+            var shuffledCards = shuffleArray(cardNumbers);
+
+            function calculateArcPosition(index) {
+                var startAngle = -(totalAngle / 2);
+                var angle = startAngle + (totalAngle / (totalCards - 1)) * index;
+                var angleRad = (angle * Math.PI) / 180;
+                return {
+                    x: Math.sin(angleRad) * radius,
+                    y: -Math.cos(angleRad) * radius + radius,
+                    angle: angle
+                };
+            }
+
+            var canSelectCard = false;
+            var touchHandled = false;
+
+            function selectCard(cardElement) {
+                if (!canSelectCard) return;
+
+                selectedCardNumber = Math.floor(Math.random() * TOTAL_CARDS) + 1;
+                canSelectCard = false;
+                isLoadingAnswer = true;
+                sendQuestionToWebhook(userQuestion, selectedCardNumber);
+
+                var allCards = rootEl.querySelectorAll('.runy-card');
+                cardElement.style.zIndex = '1000';
+                cardElement.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
+                cardElement.querySelector('.runy-card-inner').style.transition = 'transform 0.2s ease-out';
+                cardElement.querySelector('.runy-card-inner').style.transform = 'rotateY(80deg)';
+                cardElement.style.transform =
+                    'translate(0, -' + flyDistance + 'px) rotateZ(' + (Math.random() * 60 - 30) + 'deg) scale(1.2)';
+                cardElement.style.opacity = '0';
+
+                allCards.forEach(function (c, idx) {
+                    if (c !== cardElement) {
+                        setTimeout(function () {
+                            c.style.transition = 'transform 0.6s ease-in, opacity 0.6s ease-in';
+                            c.style.transform =
+                                'translate(' +
+                                (Math.random() * 200 - 100) +
+                                'px, ' +
+                                (slideDistance + 200) +
+                                'px) rotate(' +
+                                (Math.random() * 60 - 30) +
+                                'deg)';
+                            c.style.opacity = '0';
+                        }, idx * 15);
+                    }
+                });
+
+                setTimeout(function () {
+                    fadeOut(q('.runy-wrapper'), 500);
+                    setTimeout(function () {
+                        showAnswerWithCard(webhookResponse, selectedCardNumber);
+                    }, 300);
+                }, 600);
+            }
+
+            for (var i = 0; i < totalCards; i++) {
+                var cardNumber = shuffledCards[i];
+                var pos = calculateArcPosition(i);
+
+                var card = document.createElement('div');
+                card.className = 'runy-card';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', 'Руна ' + (RUNA_NAMES[cardNumber] || cardNumber));
+                card.setAttribute('data-card-number', cardNumber);
+                card.style.transform = 'translate(0, ' + slideDistance + 'px) rotate(0deg)';
+                card.style.opacity = '0';
+
+                var cardInner = document.createElement('div');
+                cardInner.className = 'runy-card-inner';
+
+                var backFace = document.createElement('div');
+                backFace.className = 'runy-face runy-back';
+                backFace.style.backgroundImage = 'url(' + RUNA_BACK_URL + ')';
+                backFace.style.backgroundColor = '#4a5568';
+
+                var frontFace = makeFrontFace(cardNumber);
+
+                cardInner.appendChild(backFace);
+                cardInner.appendChild(frontFace);
+                card.appendChild(cardInner);
+                fan.appendChild(card);
+
+                (function (cardRef, x, y, angle, delay) {
+                    setTimeout(function () {
+                        cardRef.style.opacity = '1';
+                        cardRef.style.transform = 'translate(' + x + 'px, ' + y + 'px) rotate(' + angle + 'deg)';
+                    }, delay);
+                })(card, pos.x, pos.y, pos.angle, 300 + i * 20);
+            }
+
+            fan.addEventListener('click', function (e) {
+                var card = e.target.closest('.runy-card');
+                if (!card || !canSelectCard || touchHandled) return;
+                selectCard(card);
+            });
+
+            fan.addEventListener(
+                'touchstart',
+                function (e) {
+                    var card = e.target.closest('.runy-card');
+                    if (!card || !canSelectCard || touchHandled) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    touchHandled = true;
+                    setTimeout(function () {
+                        selectCard(card);
+                        touchHandled = false;
+                    }, 100);
+                },
+                { passive: false }
+            );
+
+            fan.addEventListener('keydown', function (e) {
+                var card = e.target.closest('.runy-card');
+                if (!card || !canSelectCard) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectCard(card);
+                }
+            });
+
+            setTimeout(function () {
+                canSelectCard = true;
+            }, 300 + totalCards * 20 + 600);
+        }
+
+        function showAnswerWithCard(text, cardNumber) {
+            var revealedWrapper = q('.runy-revealed-wrapper');
+            revealedWrapper.style.display = 'flex';
+
+            var revealedCard = rootEl.querySelector('#runy-revealed-card');
+            revealedCard.classList.remove('show');
+            revealedCard.style.transition = 'none';
+            revealedCard.style.opacity = '0';
+            revealedCard.style.transform = 'translate3d(0, -600px, 0) scale(0.5) rotate(15deg)';
+            applyRevealedCardStyle(revealedCard, cardNumber);
+            void revealedCard.offsetWidth;
+
+            setTimeout(function () {
+                revealedCard.style.transition = '';
+                revealedCard.style.transform = '';
+                revealedCard.style.opacity = '';
+                revealedCard.classList.add('show');
+            }, 50);
+
+            setTimeout(function () {
+                var revealText = q('#runy-reveal-text');
+                var askAgain = q('#runy-ask-again');
+
+                function showResult(html) {
+                    revealText.innerHTML = html;
+                    revealText.classList.add('show');
+                    fadeIn(askAgain, 500, 'flex');
+                }
+
+                if (text && text !== null) {
+                    showResult(text);
+                } else if (webhookResponse !== null) {
+                    showResult(webhookResponse);
+                } else if (loadingEl) {
+                    revealedWrapper.appendChild(loadingEl);
+                    loadingEl.classList.remove('runy-invisible');
+                    loadingEl.style.display = 'flex';
+
+                    waitForWebhookResponse(10000)
+                        .then(function (answer) {
+                            fadeOut(loadingEl, 300, function () {
+                                loadingEl.classList.add('runy-invisible');
+                                restoreLoadingHome();
+                            });
+                            setTimeout(function () {
+                                showResult(answer);
+                            }, 400);
+                        })
+                        .catch(function () {
+                            fadeOut(loadingEl, 300, function () {
+                                loadingEl.classList.add('runy-invisible');
+                                restoreLoadingHome();
+                            });
+                            setTimeout(function () {
+                                showResult('Гадалка временно недоступна. Попробуй позже.');
+                            }, 400);
+                        });
+                }
+            }, 2000);
+        }
+
+        function showCardFan() {
+            canStart = false;
+            var wrapper = q('.runy-wrapper');
+            wrapper.style.display = 'flex';
+            wrapper.style.opacity = '1';
+            wrapper.classList.add('show');
+            createCardFan();
+        }
+
+        function startQuestion() {
+            if (!canStart) return;
+            fadeOut(q('#runy-getanswer'), 300, showCardFan);
+        }
+
+        function hideAndReload(askAgainBtn) {
+            fadeOut(askAgainBtn, 300);
+            fadeOut(q('#runy-reveal-text'), 300);
+            fadeOut(q('#runy-revealed-card'), 300, function () {
+                var revealText = q('#runy-reveal-text');
+                var revealedCard = q('#runy-revealed-card');
+                revealText.classList.remove('show');
+                revealedCard.classList.remove('show');
+                q('.runy-revealed-wrapper').style.display = 'none';
+                q('#runy-answer-block').style.display = 'none';
+
+                revealedCard.style.transform = '';
+                revealedCard.style.opacity = '';
+                revealedCard.style.transition = 'none';
+                revealedCard.style.backgroundImage = '';
+                revealedCard.style.background = '';
+                revealedCard.style.border = '';
+                revealedCard.style.display = '';
+                revealedCard.style.willChange = '';
+                revealedCard.innerHTML = '';
+                revealText.style.display = '';
+                revealText.style.opacity = '';
+                revealText.innerHTML = '';
+
+                var wrapper = q('.runy-wrapper');
+                wrapper.classList.remove('show');
+                wrapper.style.display = 'none';
+                wrapper.style.opacity = '0';
+                q('.runy-choose-card-text').classList.remove('show', 'hide');
+                q('#runy-fan').innerHTML = '';
+
+                restoreLoadingHome();
+                selectedCardNumber = null;
+                userQuestion = '';
+                webhookResponse = null;
+                isLoadingAnswer = false;
+
+                showCardFan();
+            });
+        }
+
+        function reloadQuestion(askAgainBtn) {
+            if (isMobileDevice()) {
+                var revealedCard = rootEl.querySelector('#runy-revealed-card');
+                var cardRect = revealedCard.getBoundingClientRect();
+                var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                var cardCenter = cardRect.top + scrollTop - window.innerHeight / 2 + cardRect.height / 2;
+                window.scrollTo({ top: cardCenter, behavior: 'smooth' });
+                setTimeout(function () {
+                    hideAndReload(askAgainBtn);
+                }, 400);
+            } else {
+                hideAndReload(askAgainBtn);
+            }
+        }
+
+        q('#runy-getanswer').addEventListener('click', startQuestion);
+        q('#runy-ask-again').addEventListener('click', function () {
+            reloadQuestion(this);
+        });
+
+        unclipTildaParents();
+        syncTildaScaleClass();
+
+        var resizeTimer = null;
+        var lastContainerWidth = getContainerWidth();
+
+        function onViewportOrContainerChange() {
+            unclipTildaParents();
+            syncTildaScaleClass();
+            var wrapper = q('.runy-wrapper');
+            if (!wrapper || !wrapper.classList.contains('show') || selectedCardNumber !== null) {
+                return;
+            }
+            var w = getContainerWidth();
+            if (Math.abs(w - lastContainerWidth) < 8) {
+                return;
+            }
+            lastContainerWidth = w;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+                if (wrapper.classList.contains('show') && selectedCardNumber === null) {
+                    createCardFan();
+                }
+            }, 200);
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+            var resizeObserver = new ResizeObserver(onViewportOrContainerChange);
+            resizeObserver.observe(rootEl);
+            var artboard = getTildaArtboard();
+            if (artboard) {
+                resizeObserver.observe(artboard);
+            }
+        }
+        window.addEventListener('resize', onViewportOrContainerChange);
+
+        initBotProtection();
+        q('#runy-getanswer').style.display = 'flex';
+        canStart = true;
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startRunaApp);
+    } else {
+        startRunaApp();
+    }
+})();
+</script></body></html>
