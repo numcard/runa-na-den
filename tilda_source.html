@@ -6,246 +6,22 @@
 <title>Руна дня — офлайн</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <style>
-/*
-  Адаптив для Zero Block #rec2467027961
-  Можно также вставить в Настройки сайта → CSS / HTML в head
-*/
-#rec2467027961,
-#rec2467027961 .t396 {
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow: visible !important;
-}
-
-#rec2467027961 .t396__artboard,
-#rec2467027961 .t396__filter,
-#rec2467027961 .t396__carrier {
-  width: 100% !important;
-  max-width: 100% !important;
-  left: 0 !important;
-  right: 0 !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  overflow: visible !important;
-  box-sizing: border-box !important;
-}
-
-#rec2467027961 .t396__artboard {
-  height: auto !important;
-  min-height: 900px !important;
-  transform: none !important;
-}
-
-#rec2467027961 .t396__filter {
-  height: 100% !important;
-  min-height: 900px !important;
-}
-
-#rec2467027961 .t396__carrier {
-  height: auto !important;
-  min-height: 900px !important;
-  position: relative !important;
-}
-
-#rec2467027961 .t396__elem,
-#rec2467027961 .tn-elem {
-  overflow: visible !important;
-  max-width: 100% !important;
-}
-
-#rec2467027961 .t396__artboard.t396__artboard_scale,
-#rec2467027961 .t396__artboard[class*="artboard_scale"] {
-  transform: none !important;
-  transform-origin: top center !important;
-}
-
-/* HTML-элемент / виджет — 600px по высоте */
-#rec2467027961 .t396__elem[data-elem-type="html"],
-#rec2467027961 .tn-elem[data-elem-type="html"],
-#rec2467027961 .t396__elem:has(.runy-tilda-root),
-#rec2467027961 .tn-elem:has(.runy-tilda-root) {
-  left: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
-  min-height: 600px !important;
-  margin-left: 0 !important;
-  overflow: visible !important;
-}
-
-#rec2467027961 .tn-atom__html,
-#rec2467027961 .tn-atom {
-  height: auto !important;
-  min-height: inherit;
-  overflow: visible !important;
-}
-
-#rec2467027961 .runy-tilda-root {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 auto;
-  overflow: visible !important;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  min-height: 600px !important;
-  box-sizing: border-box;
-}
-
-#rec2467027961 .runy-tilda-root .runy-container {
-  min-height: 420px !important;
-}
-
-#rec2467027961 .runy-tilda-root .runy-wrapper.show {
-  min-height: 260px;
-  padding-top: 40px !important;
-  padding-bottom: 140px;
-}
-
-@media screen and (max-width: 960px) {
-  #rec2467027961 .t396__artboard,
-  #rec2467027961 .t396__filter,
-  #rec2467027961 .t396__carrier {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    left: 0 !important;
-    transform: none !important;
-    min-height: 920px !important;
-  }
-
-  #rec2467027961 .t396__artboard,
-  #rec2467027961 .t396__carrier {
-    height: auto !important;
-  }
-
-  #rec2467027961 .t396__elem[data-elem-type="html"],
-  #rec2467027961 .tn-elem[data-elem-type="html"],
-  #rec2467027961 .t396__elem:has(.runy-tilda-root),
-  #rec2467027961 .tn-elem:has(.runy-tilda-root),
-  #rec2467027961 .runy-tilda-root {
-    width: 100% !important;
-    left: 0 !important;
-    min-height: 600px !important;
-  }
-
-  #rec2467027961 .runy-tilda-root {
-    padding-top: 56px;
-    padding-bottom: 32px;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-container {
-    min-height: 380px !important;
-    margin: 12px auto !important;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-wrapper.show {
-    padding-top: 40px !important;
-    min-height: 240px;
-    padding-bottom: 120px;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-fan {
-    margin-top: 20px !important;
-  }
-
-  #rec2467027961 .runy-tilda-root #runy-getanswer {
-    margin: 20px auto 16px !important;
-  }
-
-  #rec2467027961 .runy-tilda-root #runy-ask-again {
-    margin: 16px auto !important;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-revealed-wrapper {
-    margin-top: 12px;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-revealed-card {
-    width: min(184px, 42vw);
-    height: auto;
-    aspect-ratio: 184 / 252;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-reveal-text {
-    margin-top: 12px;
-    padding: 0 16px;
-    font-size: clamp(14px, 4vw, 18px);
-  }
-}
-
-@media screen and (max-width: 640px) {
-  #rec2467027961 .t396__artboard,
-  #rec2467027961 .t396__filter,
-  #rec2467027961 .t396__carrier {
-    min-height: 960px !important;
-  }
-
-  #rec2467027961 .runy-tilda-root {
-    min-height: 600px !important;
-    padding-top: 48px;
-    padding-bottom: 28px;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-container {
-    max-width: 100%;
-    min-height: 380px !important;
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-btn-2 {
-    width: min(379px, calc(100% - 16px));
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-btn-2__text {
-    font-size: clamp(13px, 4.2vw, 17px);
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-revealed-card {
-    width: min(184px, 46vw);
-    height: auto;
-    aspect-ratio: 184 / 252;
-  }
-
-  #rec2467027961 .runy-tilda-root .runy-reveal-text {
-    max-width: 100%;
-    padding: 0 12px;
-    font-size: clamp(14px, 4.2vw, 18px);
-  }
-}
-
-@media screen and (max-width: 480px) {
-  #rec2467027961 .t396__artboard,
-  #rec2467027961 .t396__filter,
-  #rec2467027961 .t396__carrier {
-    min-height: 980px !important;
-  }
-}
-
-@media screen and (max-width: 360px) {
-  #rec2467027961 .runy-tilda-root .runy-btn-2__text {
-    font-size: 13px;
-  }
-}
-
-/* Стили «Руна дня» — без overflow:hidden (веер карт иначе обрезается) */
+/* Руна дня — плоские классы + медиазапросы */
 .runy-tilda-root {
   width: 100%;
   max-width: 100%;
   overflow: visible;
   box-sizing: border-box;
-  padding-top: 40px;
-  padding-bottom: 40px;
   min-height: 600px;
 }
 
-.runy-tilda-root .runy-container {
-  margin: 20px auto;
+.runy-container {
+  margin: 0 auto;
   width: 100%;
-  max-width: 600px;
+  max-width: 640px;
   min-height: 420px;
-  padding-left: max(12px, env(safe-area-inset-left));
-  padding-right: max(12px, env(safe-area-inset-right));
+  padding-left: 12px;
+  padding-right: 12px;
   overflow: visible;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
@@ -256,16 +32,16 @@
   box-sizing: border-box;
 }
 
-.runy-tilda-root .runy-container *,
-.runy-tilda-root .runy-container *::before,
-.runy-tilda-root .runy-container *::after {
+.runy-container *,
+.runy-container *::before,
+.runy-container *::after {
   box-sizing: border-box;
 }
 
-.runy-tilda-root .runy-btn-2 {
+.runy-btn-2 {
   position: relative;
   display: block;
-  width: min(379px, 100%);
+  width: 320px;
   max-width: 100%;
   margin: 10px auto 0;
   padding: 0;
@@ -278,7 +54,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.runy-tilda-root .runy-btn-2__img {
+.runy-btn-2__img {
   display: block;
   width: 100%;
   height: auto;
@@ -286,7 +62,7 @@
   pointer-events: none;
 }
 
-.runy-tilda-root .runy-btn-2__text {
+.runy-btn-2__text {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -294,7 +70,7 @@
   align-items: center;
   justify-content: center;
   color: #ffffff !important;
-  font-size: clamp(14px, 4.2vw, 18px);
+  font-size: 18px;
   font-weight: 700;
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.2;
@@ -303,27 +79,27 @@
   pointer-events: none;
 }
 
-.runy-tilda-root .runy-btn-2:hover {
+.runy-btn-2:hover {
   transform: translateY(-2px);
 }
 
-.runy-tilda-root .runy-btn-2:active,
-.runy-tilda-root .runy-btn-2.runy-btn-2--active {
+.runy-btn-2:active,
+.runy-btn-2--active {
   transform: translateY(2px);
   opacity: 0.9;
 }
 
-.runy-tilda-root #runy-getanswer {
-  margin: clamp(24px, 8vw, 80px) auto 20px;
+#runy-getanswer {
+  margin: 80px auto 20px;
   display: block;
 }
 
-.runy-tilda-root #runy-ask-again {
+#runy-ask-again {
   margin: 20px auto;
   display: block;
 }
 
-.runy-tilda-root #runy-answer-block {
+#runy-answer-block {
   margin: 20px auto;
   padding: 20px;
   background: rgba(255, 255, 255, 0.9);
@@ -340,7 +116,7 @@
   transition: opacity 1s ease;
 }
 
-.runy-tilda-root .runy-loading {
+.runy-loading {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -350,11 +126,11 @@
   transition: opacity 0.5s ease;
 }
 
-.runy-tilda-root .runy-invisible {
+.runy-invisible {
   display: none !important;
 }
 
-.runy-tilda-root .runy-loading .loading-dot {
+.loading-dot {
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -362,11 +138,11 @@
   animation: runyTildaLoading 1.5s infinite ease-in-out;
 }
 
-.runy-tilda-root .runy-loading .loading-dot:nth-child(2) {
+.loading-dot:nth-child(2) {
   animation-delay: 0.15s;
 }
 
-.runy-tilda-root .runy-loading .loading-dot:nth-child(3) {
+.loading-dot:nth-child(3) {
   animation-delay: 0.3s;
 }
 
@@ -383,7 +159,7 @@
   }
 }
 
-.runy-tilda-root .runy-wrapper {
+.runy-wrapper {
   display: none;
   flex-direction: column;
   align-items: center;
@@ -396,7 +172,7 @@
   overflow: visible;
 }
 
-.runy-tilda-root .runy-wrapper.show {
+.runy-wrapper.show {
   display: flex;
   opacity: 1;
   min-height: 220px;
@@ -404,11 +180,11 @@
   overflow: visible;
 }
 
-.runy-tilda-root .runy-choose-card-text {
+.runy-choose-card-text {
   display: none !important;
 }
 
-.runy-tilda-root .runy-fan {
+.runy-fan {
   order: 1;
   position: relative;
   height: 10px;
@@ -417,7 +193,7 @@
   overflow: visible;
 }
 
-.runy-tilda-root .runy-card {
+.runy-card {
   position: absolute;
   width: 92px;
   height: 126px;
@@ -434,7 +210,7 @@
   user-select: none;
 }
 
-.runy-tilda-root .runy-card-inner {
+.runy-card-inner {
   position: relative;
   width: 100%;
   height: 100%;
@@ -442,20 +218,20 @@
   transition: transform 0.3s ease;
 }
 
-.runy-tilda-root .runy-card:focus-visible .runy-card-inner {
+.runy-card:focus-visible .runy-card-inner {
   transform: translateY(-11px);
   box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5), 0 0 0 2px #667eea;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .runy-tilda-root .runy-card:hover .runy-card-inner {
+  .runy-card:hover .runy-card-inner {
     transform: translateY(-11px);
     box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 }
 
-.runy-tilda-root .runy-card-inner .runy-face {
+.runy-face {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -466,18 +242,18 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-.runy-tilda-root .runy-card-inner .runy-back {
+.runy-back {
   background-color: #4a5568;
 }
 
-.runy-tilda-root .runy-card-inner .runy-front {
+.runy-front {
   transform: rotateY(180deg);
   background-color: #764ba2;
 }
 
-/* Сжимаем карты только если Tilda НЕ scale'ит десктоп-артборд */
+/* Размер карт: медиа + классы от JS */
 @media (max-width: 768px) {
-  .runy-tilda-root:not(.runy--tilda-scaled) .runy-card {
+  .runy-card {
     width: 80px;
     height: 110px;
     left: -40px;
@@ -485,7 +261,7 @@
 }
 
 @media (max-width: 390px) {
-  .runy-tilda-root:not(.runy--tilda-scaled) .runy-card {
+  .runy-card {
     width: 67px;
     height: 92px;
     left: -33.5px;
@@ -493,24 +269,41 @@
 }
 
 @media (max-width: 320px) {
-  .runy-tilda-root:not(.runy--tilda-scaled) .runy-card {
+  .runy-card {
     width: 60px;
     height: 82px;
     left: -30px;
   }
 }
 
-.runy-tilda-root .runy-revealed-wrapper {
+.runy--cards-md .runy-card {
+  width: 80px;
+  height: 110px;
+  left: -40px;
+}
+
+.runy--cards-sm .runy-card {
+  width: 67px;
+  height: 92px;
+  left: -33.5px;
+}
+
+.runy--cards-xs .runy-card {
+  width: 60px;
+  height: 82px;
+  left: -30px;
+}
+
+.runy-revealed-wrapper {
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-top: 20px;
 }
 
-.runy-tilda-root .runy-revealed-card {
-  width: 184px;
-  height: 252px;
+.runy-revealed-card {
+  width: 232px;
+  height: 320px;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -526,7 +319,7 @@
   backface-visibility: hidden;
 }
 
-.runy-tilda-root .runy-revealed-card.show {
+.runy-revealed-card.show {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   transition:
@@ -535,13 +328,13 @@
   will-change: transform, opacity;
 }
 
-.runy-tilda-root .runy-reveal-text {
+.runy-reveal-text {
   opacity: 0;
   transition: opacity 0.8s ease-in;
   margin-top: 16px;
   padding: 0 16px;
   color: #ffffff;
-  font-size: clamp(15px, 4.2vw, 18px);
+  font-size: 18px;
   font-family: "EB Garamond", Georgia, serif;
   text-align: center;
   max-width: 400px;
@@ -550,111 +343,122 @@
   white-space: pre-line;
 }
 
-.runy-tilda-root .runy-reveal-text strong {
+.runy-reveal-text strong {
   color: #ffffff;
 }
 
-.runy-tilda-root .runy-reveal-text.show {
+.runy-reveal-text.show {
   opacity: 1;
 }
 
-/* ≤960px — чуть компактнее, десктоп не трогаем */
 @media screen and (max-width: 960px) {
   .runy-tilda-root {
-    padding-top: 56px;
-    padding-bottom: 32px;
     min-height: 600px;
+    width: 100vw;
   }
 
-  .runy-tilda-root .runy-container {
-    margin: 12px auto;
+  .runy-container {
+    margin: 0 auto;
     min-height: 380px;
   }
 
-  .runy-tilda-root .runy-wrapper {
-    padding-top: 16px !important;
-  }
-
-  .runy-tilda-root .runy-wrapper.show {
+  .runy-wrapper.show {
     min-height: 240px;
     padding-top: 40px !important;
     padding-bottom: 120px;
   }
 
-  .runy-tilda-root .runy-fan {
+  .runy-fan {
     margin-top: 20px !important;
   }
 
-  .runy-tilda-root #runy-getanswer {
+  #runy-getanswer {
     margin: 20px auto 16px;
   }
 
-  .runy-tilda-root #runy-ask-again {
+  #runy-ask-again {
     margin: 16px auto;
   }
 
-  .runy-tilda-root .runy-revealed-wrapper {
-    margin-top: 12px;
+  .runy-revealed-wrapper {
     width: 100%;
   }
 
-  .runy-tilda-root .runy-revealed-card {
-    width: min(184px, 42vw);
-    height: auto;
-    aspect-ratio: 184 / 252;
+  .runy-revealed-card {
+    width: 180px;
+    height: 252px;
   }
 
-  .runy-tilda-root .runy-reveal-text {
-    margin-top: 12px;
+  .runy-reveal-text {
+    margin-top: 16px;
     max-width: 100%;
     padding: 0 16px;
-    font-size: clamp(14px, 4vw, 18px);
+    font-size: 20px;
   }
 }
 
 @media screen and (max-width: 640px) {
-  .runy-tilda-root {
-    padding-top: 48px;
-    padding-bottom: 28px;
+  .runy-container {
+    padding-left: 8px;
+    padding-right: 8px;
   }
 
-  .runy-tilda-root .runy-container {
-    padding-left: max(8px, env(safe-area-inset-left));
-    padding-right: max(8px, env(safe-area-inset-right));
+  .runy-wrapper.show {
+    min-height: 300px;
+    padding-top: 120px !important;
+    padding-bottom: 120px;
   }
 
-  .runy-tilda-root .runy-btn-2__text {
+  .runy-fan {
+    margin-top: 0 !important;
+  }
+
+  .runy-btn-2 {
+    width: 320px;
+  }
+
+  .runy-btn-2__img {
+    height: 48px;
+    width: auto;
+    margin: 0 auto;
+  }
+
+  .runy-btn-2__text {
     padding: 0 12px;
+    font-size: 12px;
   }
 
-  .runy-tilda-root .runy-revealed-card {
-    width: min(184px, 46vw);
+  .runy-revealed-card {
+    width: 160px;
+    height: 220px;
     border-radius: 14px;
   }
 
-  .runy-tilda-root .runy-reveal-text {
+  .runy-reveal-text {
+    max-width: 300px;
     padding: 0 12px;
+    font-size: 12px;
     line-height: 1.45;
   }
 }
 
 @media screen and (max-width: 360px) {
-  .runy-tilda-root .runy-btn-2__text {
+  .runy-btn-2__text {
     font-size: 13px;
     letter-spacing: 0;
   }
 
-  .runy-tilda-root .runy-revealed-card {
-    width: min(140px, 50vw);
+  .runy-revealed-card {
+    width: 140px;
+    height: 192px;
     border-radius: 12px;
   }
 
-  .runy-tilda-root .runy-reveal-text {
+  .runy-reveal-text {
     font-size: 14px;
     padding: 0 10px;
   }
 }
-
 </style></head><body>
 <div class="runy-tilda-root">
   <div class="runy-container">
@@ -956,16 +760,9 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
             if (!artboard) {
                 return false;
             }
-            if (artboard.classList.contains('t396__artboard_scale')) {
-                return true;
-            }
-            for (var i = 0; i < artboard.classList.length; i++) {
-                if (artboard.classList[i].indexOf('artboard_scale') !== -1) {
-                    return true;
-                }
-            }
             var visualW = artboard.getBoundingClientRect().width;
             var designW = artboard.offsetWidth || 0;
+            /* Реальный scale, а не только class — CSS мог отключить transform */
             return designW > 0 && visualW > 0 && visualW / designW < 0.98;
         }
 
@@ -990,16 +787,109 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
             }
         }
 
-        /* В режиме scale Tilda — design-ширина; иначе визуальная/viewport */
+        /* Ширина именно контейнера веера (max-width), не всего HTML-блока Tilda */
         function getContainerWidth() {
-            if (isTildaScaled()) {
-                return rootEl.clientWidth || window.innerWidth;
+            var container = rootEl.querySelector('.runy-container');
+            if (container) {
+                var cw = container.clientWidth;
+                if (cw > 0) {
+                    return cw;
+                }
             }
             var rect = rootEl.getBoundingClientRect();
             if (rect.width > 0) {
-                return rect.width;
+                return Math.min(rect.width, 640);
             }
-            return rootEl.clientWidth || window.innerWidth;
+            return Math.min(rootEl.clientWidth || window.innerWidth, 640);
+        }
+
+        function getCardSizeForWidth(width) {
+            if (width <= 320) {
+                return { w: 60, h: 82, cls: 'runy--cards-xs' };
+            }
+            if (width <= 390) {
+                return { w: 67, h: 92, cls: 'runy--cards-sm' };
+            }
+            if (width <= 520) {
+                return { w: 80, h: 110, cls: 'runy--cards-md' };
+            }
+            return { w: 92, h: 126, cls: '' };
+        }
+
+        function syncCardSizeClass(width) {
+            rootEl.classList.remove('runy--cards-xs', 'runy--cards-sm', 'runy--cards-md');
+            var size = getCardSizeForWidth(width);
+            if (size.cls) {
+                rootEl.classList.add(size.cls);
+            }
+            return size;
+        }
+
+        function getFanLayout(screenWidth) {
+            var card = syncCardSizeClass(screenWidth);
+            /* Круг только на мобилке по viewport, не по ширине контейнера (он ≤640 всегда) */
+            var isCircle = window.innerWidth <= 640;
+            var totalAngle = isCircle ? 360 : 130;
+            var idealRadius;
+            var slideDistance;
+            var flyDistance;
+
+            if (isCircle) {
+                if (screenWidth <= 320) {
+                    idealRadius = 70;
+                    slideDistance = 100;
+                    flyDistance = 400;
+                } else if (screenWidth <= 390) {
+                    idealRadius = 80;
+                    slideDistance = 110;
+                    flyDistance = 450;
+                } else if (screenWidth <= 480) {
+                    idealRadius = 95;
+                    slideDistance = 120;
+                    flyDistance = 500;
+                } else {
+                    idealRadius = 110;
+                    slideDistance = 130;
+                    flyDistance = 550;
+                }
+            } else {
+                idealRadius = 210;
+                slideDistance = 280;
+                flyDistance = 600;
+            }
+
+            var edgePad = card.w * 0.35 + card.h * 0.45;
+            var maxHalf = screenWidth * 0.48;
+            var radius;
+
+            if (isCircle) {
+                radius = Math.min(idealRadius, screenWidth * 0.38 - edgePad * 0.5);
+                if (!isFinite(radius) || radius < 50) {
+                    radius = 50;
+                }
+            } else {
+                var halfAngleRad = ((totalAngle / 2) * Math.PI) / 180;
+                var maxRadius = (maxHalf - edgePad) / Math.sin(halfAngleRad);
+                if (!isFinite(maxRadius) || maxRadius < 50) {
+                    maxRadius = 50;
+                }
+                radius = Math.min(idealRadius, maxRadius);
+
+                var neededHalf = Math.sin(halfAngleRad) * radius + edgePad;
+                if (neededHalf > maxHalf && radius > 50) {
+                    var shrink = maxHalf / neededHalf;
+                    radius = Math.max(50, radius * shrink);
+                    totalAngle = Math.max(90, totalAngle * shrink);
+                }
+            }
+
+            return {
+                radius: radius,
+                totalAngle: totalAngle,
+                slideDistance: slideDistance,
+                flyDistance: flyDistance,
+                isCircle: isCircle
+            };
         }
 
         function isMobileDevice() {
@@ -1058,34 +948,12 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
 
             var totalCards = TOTAL_CARDS;
             var screenWidth = getContainerWidth();
-            var radius, totalAngle, slideDistance, flyDistance;
-
-            if (screenWidth <= 320) {
-                radius = 75;
-                totalAngle = 130;
-                slideDistance = 150;
-                flyDistance = 400;
-            } else if (screenWidth <= 390) {
-                radius = 95;
-                totalAngle = 130;
-                slideDistance = 170;
-                flyDistance = 450;
-            } else if (screenWidth <= 480) {
-                radius = 115;
-                totalAngle = 130;
-                slideDistance = 200;
-                flyDistance = 500;
-            } else if (screenWidth <= 768) {
-                radius = 155;
-                totalAngle = 130;
-                slideDistance = 230;
-                flyDistance = 550;
-            } else {
-                radius = 250;
-                totalAngle = 130;
-                slideDistance = 300;
-                flyDistance = 600;
-            }
+            var layout = getFanLayout(screenWidth);
+            var radius = layout.radius;
+            var totalAngle = layout.totalAngle;
+            var slideDistance = layout.slideDistance;
+            var flyDistance = layout.flyDistance;
+            var isCircle = layout.isCircle;
 
             var cardNumbers = [];
             for (var c = 1; c <= totalCards; c++) {
@@ -1094,14 +962,19 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
             var shuffledCards = shuffleArray(cardNumbers);
 
             function calculateArcPosition(index) {
-                var startAngle = -(totalAngle / 2);
-                var angle = startAngle + (totalAngle / (totalCards - 1)) * index;
+                var angle;
+                if (isCircle) {
+                    angle = (360 / totalCards) * index;
+                } else {
+                    var startAngle = -(totalAngle / 2);
+                    angle = startAngle + (totalAngle / (totalCards - 1)) * index;
+                }
                 var angleRad = (angle * Math.PI) / 180;
-                return {
-                    x: Math.sin(angleRad) * radius,
-                    y: -Math.cos(angleRad) * radius + radius,
-                    angle: angle
-                };
+                var x = Math.sin(angleRad) * radius;
+                var y = isCircle
+                    ? -Math.cos(angleRad) * radius
+                    : -Math.cos(angleRad) * radius + radius;
+                return { x: x, y: y, angle: angle };
             }
 
             var canSelectCard = false;
@@ -1359,6 +1232,7 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
 
         unclipTildaParents();
         syncTildaScaleClass();
+        syncCardSizeClass(getContainerWidth());
 
         var resizeTimer = null;
         var lastContainerWidth = getContainerWidth();
@@ -1366,11 +1240,13 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
         function onViewportOrContainerChange() {
             unclipTildaParents();
             syncTildaScaleClass();
+            var w = getContainerWidth();
+            syncCardSizeClass(w);
             var wrapper = q('.runy-wrapper');
             if (!wrapper || !wrapper.classList.contains('show') || selectedCardNumber !== null) {
+                lastContainerWidth = w;
                 return;
             }
-            var w = getContainerWidth();
             if (Math.abs(w - lastContainerWidth) < 8) {
                 return;
             }
@@ -1386,6 +1262,10 @@ window.runaNaDenAjax = { images_base: "images/runy/" };
         if (typeof ResizeObserver !== 'undefined') {
             var resizeObserver = new ResizeObserver(onViewportOrContainerChange);
             resizeObserver.observe(rootEl);
+            var containerEl = rootEl.querySelector('.runy-container');
+            if (containerEl) {
+                resizeObserver.observe(containerEl);
+            }
             var artboard = getTildaArtboard();
             if (artboard) {
                 resizeObserver.observe(artboard);
